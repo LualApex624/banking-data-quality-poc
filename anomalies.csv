@@ -1,0 +1,437 @@
+anomaly_id,row_id,trade_id,rule_id,rule_label,field,dimension,criticality,observed_value,source_system,status,owner,detected_date,resolved_date
+A0001,3,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_B,OPEN,Responsable Opérations,2026-11-07,
+A0002,4,T000004,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2025-12-28 avant 2026-01-02,SYS_C,OPEN,Responsable Règlement,2026-11-01,
+A0003,5,T000005,R2,quantity strictement positive,quantity,Validité,Haute,-99,SYS_B,OPEN,Responsable Front Office,2026-11-02,
+A0004,13,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_C,OPEN,Responsable Opérations,2026-11-04,
+A0005,26,T000026,R6,status dans les valeurs autorisées,status,Validité,Moyenne,PENDING_X,SYS_B,FIXED,Responsable Référentiel,2026-11-03,2026-11-08
+A0006,28,T000028,R6,status dans les valeurs autorisées,status,Validité,Moyenne,PENDING_X,SYS_C,FIXED,Responsable Référentiel,2026-11-01,2026-11-06
+A0007,29,T000029,R4,currency dans la liste autorisée,currency,Validité,Moyenne,vide,SYS_B,FIXED,Responsable Référentiel,2026-11-05,2026-11-12
+A0008,34,T000034,R3,price strictement positif,price,Validité,Haute,-57.83,SYS_A,FIXED,Responsable Front Office,2026-11-05,2026-11-11
+A0009,35,T000035,R6,status dans les valeurs autorisées,status,Validité,Moyenne,PENDING_X,SYS_B,FIXED,Responsable Référentiel,2026-11-10,2026-11-19
+A0010,42,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_A,OPEN,Responsable Opérations,2026-11-05,
+A0011,44,T000044,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-01-05 avant 2026-01-08,SYS_C,FIXED,Responsable Règlement,2026-11-07,2026-11-10
+A0012,45,T000045,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-01-06 avant 2026-01-08,SYS_B,OPEN,Responsable Règlement,2026-11-08,
+A0013,53,T000053,R2,quantity strictement positive,quantity,Validité,Haute,-144,SYS_A,OPEN,Responsable Front Office,2026-11-07,
+A0014,56,T000056,R3,price strictement positif,price,Validité,Haute,-74.13,SYS_C,OPEN,Responsable Front Office,2026-11-03,
+A0015,64,T000064,R4,currency dans la liste autorisée,currency,Validité,Moyenne,vide,SYS_B,FIXED,Responsable Référentiel,2026-11-02,2026-11-09
+A0016,69,T000069,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-01-10 avant 2026-01-12,SYS_C,FIXED,Responsable Règlement,2026-11-07,2026-11-16
+A0017,83,T000083,R4,currency dans la liste autorisée,currency,Validité,Moyenne,vide,SYS_C,OPEN,Responsable Référentiel,2026-11-06,
+A0018,85,T000085,R6,status dans les valeurs autorisées,status,Validité,Moyenne,REJECTED,SYS_A,OPEN,Responsable Référentiel,2026-11-06,
+A0019,90,T000090,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-01-12 avant 2026-01-16,SYS_A,FIXED,Responsable Règlement,2026-11-02,2026-11-07
+A0020,95,T000095,R3,price strictement positif,price,Validité,Haute,0.0,SYS_A,FIXED,Responsable Front Office,2026-11-01,2026-11-09
+A0021,97,T000097,R3,price strictement positif,price,Validité,Haute,-97.47,SYS_A,FIXED,Responsable Front Office,2026-11-08,2026-11-18
+A0022,101,T000073,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000073,SYS_C,FIXED,Responsable Opérations,2026-11-01,2026-11-08
+A0023,103,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_A,FIXED,Responsable Opérations,2026-11-06,2026-11-08
+A0024,117,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_C,FIXED,Responsable Opérations,2026-11-04,2026-11-10
+A0025,122,T000122,R3,price strictement positif,price,Validité,Haute,-17.6,SYS_A,OPEN,Responsable Front Office,2026-11-08,
+A0026,125,T000109,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000109,SYS_B,OPEN,Responsable Opérations,2026-11-09,
+A0027,126,T000126,R3,price strictement positif,price,Validité,Haute,-22.85,SYS_A,FIXED,Responsable Front Office,2026-11-08,2026-11-09
+A0028,140,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_A,FIXED,Responsable Opérations,2026-11-01,2026-11-08
+A0029,147,T000147,R6,status dans les valeurs autorisées,status,Validité,Moyenne,PENDING_X,SYS_A,OPEN,Responsable Référentiel,2026-11-09,
+A0030,150,T000150,R3,price strictement positif,price,Validité,Haute,-70.48,SYS_B,FIXED,Responsable Front Office,2026-11-10,2026-11-15
+A0031,151,T000151,R3,price strictement positif,price,Validité,Haute,-73.01,SYS_B,FIXED,Responsable Front Office,2026-11-09,2026-11-13
+A0032,154,T000154,R6,status dans les valeurs autorisées,status,Validité,Moyenne,PENDING_X,SYS_A,FIXED,Responsable Référentiel,2026-11-08,2026-11-14
+A0033,156,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_C,FIXED,Responsable Opérations,2026-11-04,2026-11-10
+A0034,158,T000158,R3,price strictement positif,price,Validité,Haute,0.0,SYS_C,FIXED,Responsable Front Office,2026-11-08,2026-11-13
+A0035,162,T000088,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000088,SYS_B,OPEN,Responsable Opérations,2026-11-06,
+A0036,163,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_A,OPEN,Responsable Opérations,2026-11-02,
+A0037,185,T000185,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-01-24 avant 2026-01-29,SYS_B,OPEN,Responsable Règlement,2026-11-03,
+A0038,187,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_C,FIXED,Responsable Opérations,2026-11-06,2026-11-08
+A0039,190,T000190,R6,status dans les valeurs autorisées,status,Validité,Moyenne,REJECTED,SYS_A,OPEN,Responsable Référentiel,2026-11-09,
+A0040,193,T000193,R3,price strictement positif,price,Validité,Haute,-60.67,SYS_A,FIXED,Responsable Front Office,2026-11-08,2026-11-16
+A0041,194,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_C,FIXED,Responsable Opérations,2026-11-09,2026-11-18
+A0042,201,T000201,R4,currency dans la liste autorisée,currency,Validité,Moyenne,XXX,SYS_C,FIXED,Responsable Référentiel,2026-11-10,2026-11-13
+A0043,208,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_B,OPEN,Responsable Opérations,2026-11-06,
+A0044,212,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_C,FIXED,Responsable Opérations,2026-11-01,2026-11-02
+A0045,228,T000228,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-02-03 avant 2026-02-05,SYS_A,FIXED,Responsable Règlement,2026-11-09,2026-11-15
+A0046,232,T000232,R6,status dans les valeurs autorisées,status,Validité,Moyenne,DONE,SYS_B,OPEN,Responsable Référentiel,2026-11-02,
+A0047,238,T000238,R4,currency dans la liste autorisée,currency,Validité,Moyenne,XXX,SYS_B,OPEN,Responsable Référentiel,2026-11-01,
+A0048,239,T000239,R3,price strictement positif,price,Validité,Haute,-25.34,SYS_C,FIXED,Responsable Front Office,2026-11-10,2026-11-19
+A0049,241,T000241,R4,currency dans la liste autorisée,currency,Validité,Moyenne,vide,SYS_A,FIXED,Responsable Référentiel,2026-11-04,2026-11-10
+A0050,244,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_A,OPEN,Responsable Opérations,2026-11-08,
+A0051,245,T000245,R2,quantity strictement positive,quantity,Validité,Haute,-209,SYS_B,OPEN,Responsable Front Office,2026-11-09,
+A0052,246,T000246,R2,quantity strictement positive,quantity,Validité,Haute,-237,SYS_A,OPEN,Responsable Front Office,2026-11-04,
+A0053,248,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_B,OPEN,Responsable Opérations,2026-11-08,
+A0054,254,T000254,R3,price strictement positif,price,Validité,Haute,0.0,SYS_C,OPEN,Responsable Front Office,2026-11-02,
+A0055,257,T000257,R6,status dans les valeurs autorisées,status,Validité,Moyenne,REJECTED,SYS_B,FIXED,Responsable Référentiel,2026-11-09,2026-11-17
+A0056,269,T000269,R4,currency dans la liste autorisée,currency,Validité,Moyenne,vide,SYS_A,FIXED,Responsable Référentiel,2026-11-07,2026-11-12
+A0057,270,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_A,OPEN,Responsable Opérations,2026-11-09,
+A0058,272,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_A,OPEN,Responsable Opérations,2026-11-10,
+A0059,276,T000131,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000131,SYS_A,FIXED,Responsable Opérations,2026-11-03,2026-11-07
+A0060,278,T000206,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000206,SYS_C,FIXED,Responsable Opérations,2026-11-03,2026-11-13
+A0061,284,T000284,R3,price strictement positif,price,Validité,Haute,-28.98,SYS_C,FIXED,Responsable Front Office,2026-11-08,2026-11-18
+A0062,289,T000113,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000113,SYS_C,FIXED,Responsable Opérations,2026-11-08,2026-11-12
+A0063,301,T000301,R3,price strictement positif,price,Validité,Haute,-10.78,SYS_B,FIXED,Responsable Front Office,2026-11-02,2026-11-08
+A0064,303,T000303,R3,price strictement positif,price,Validité,Haute,0.0,SYS_B,FIXED,Responsable Front Office,2026-11-02,2026-11-09
+A0065,304,T000304,R4,currency dans la liste autorisée,currency,Validité,Moyenne,XXX,SYS_C,FIXED,Responsable Référentiel,2026-11-03,2026-11-06
+A0066,305,T000305,R4,currency dans la liste autorisée,currency,Validité,Moyenne,vide,SYS_B,OPEN,Responsable Référentiel,2026-11-08,
+A0067,314,T000314,R3,price strictement positif,price,Validité,Haute,-16.47,SYS_A,FIXED,Responsable Front Office,2026-11-04,2026-11-09
+A0068,318,T000318,R6,status dans les valeurs autorisées,status,Validité,Moyenne,PENDING_X,SYS_A,OPEN,Responsable Référentiel,2026-11-02,
+A0069,321,T000321,R2,quantity strictement positive,quantity,Validité,Haute,-271,SYS_A,FIXED,Responsable Front Office,2026-11-03,2026-11-09
+A0070,331,T000152,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000152,SYS_C,FIXED,Responsable Opérations,2026-11-10,2026-11-15
+A0071,336,T000302,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000302,SYS_A,OPEN,Responsable Opérations,2026-11-10,
+A0072,337,T000337,R6,status dans les valeurs autorisées,status,Validité,Moyenne,DONE,SYS_A,FIXED,Responsable Référentiel,2026-11-01,2026-11-09
+A0073,354,T000354,R3,price strictement positif,price,Validité,Haute,0.0,SYS_C,FIXED,Responsable Front Office,2026-11-03,2026-11-04
+A0074,358,T000108,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000108,SYS_C,OPEN,Responsable Opérations,2026-11-04,
+A0075,360,T000360,R6,status dans les valeurs autorisées,status,Validité,Moyenne,PENDING_X,SYS_B,OPEN,Responsable Référentiel,2026-11-01,
+A0076,363,T000119,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000119,SYS_A,FIXED,Responsable Opérations,2026-11-07,2026-11-10
+A0077,364,T000364,R2,quantity strictement positive,quantity,Validité,Haute,-244,SYS_B,OPEN,Responsable Front Office,2026-11-04,
+A0078,371,T000371,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-02-27 avant 2026-03-01,SYS_B,OPEN,Responsable Règlement,2026-11-07,
+A0079,378,T000378,R6,status dans les valeurs autorisées,status,Validité,Moyenne,REJECTED,SYS_B,FIXED,Responsable Référentiel,2026-11-02,2026-11-04
+A0080,380,T000380,R4,currency dans la liste autorisée,currency,Validité,Moyenne,XXX,SYS_B,OPEN,Responsable Référentiel,2026-11-02,
+A0081,381,T000381,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-03-01 avant 2026-03-03,SYS_C,OPEN,Responsable Règlement,2026-11-06,
+A0082,384,T000251,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000251,SYS_A,FIXED,Responsable Opérations,2026-11-01,2026-11-02
+A0083,400,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_A,FIXED,Responsable Opérations,2026-11-04,2026-11-12
+A0084,401,T000401,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-03-02 avant 2026-03-06,SYS_B,FIXED,Responsable Règlement,2026-11-04,2026-11-09
+A0085,406,T000377,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000377,SYS_A,OPEN,Responsable Opérations,2026-11-09,
+A0086,410,T000410,R3,price strictement positif,price,Validité,Haute,-76.4,SYS_C,FIXED,Responsable Front Office,2026-11-03,2026-11-08
+A0087,411,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_A,FIXED,Responsable Opérations,2026-11-07,2026-11-15
+A0088,417,T000076,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000076,SYS_A,OPEN,Responsable Opérations,2026-11-08,
+A0089,418,T000418,R3,price strictement positif,price,Validité,Haute,-3.16,SYS_A,OPEN,Responsable Front Office,2026-11-03,
+A0090,423,T000322,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000322,SYS_C,FIXED,Responsable Opérations,2026-11-04,2026-11-09
+A0091,429,T000134,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000134,SYS_C,FIXED,Responsable Opérations,2026-11-02,2026-11-05
+A0092,451,T000451,R3,price strictement positif,price,Validité,Haute,0.0,SYS_C,FIXED,Responsable Front Office,2026-11-07,2026-11-08
+A0093,459,T000459,R4,currency dans la liste autorisée,currency,Validité,Moyenne,XXX,SYS_C,FIXED,Responsable Référentiel,2026-11-02,2026-11-10
+A0094,465,T000465,R2,quantity strictement positive,quantity,Validité,Haute,-6,SYS_A,FIXED,Responsable Front Office,2026-11-10,2026-11-15
+A0095,467,T000467,R4,currency dans la liste autorisée,currency,Validité,Moyenne,XXX,SYS_A,OPEN,Responsable Référentiel,2026-11-06,
+A0096,471,T000471,R6,status dans les valeurs autorisées,status,Validité,Moyenne,DONE,SYS_C,OPEN,Responsable Référentiel,2026-11-07,
+A0097,482,T000482,R2,quantity strictement positive,quantity,Validité,Haute,-258,SYS_A,OPEN,Responsable Front Office,2026-11-10,
+A0098,483,T000483,R6,status dans les valeurs autorisées,status,Validité,Moyenne,REJECTED,SYS_A,OPEN,Responsable Référentiel,2026-11-04,
+A0099,487,T000487,R3,price strictement positif,price,Validité,Haute,-85.54,SYS_B,OPEN,Responsable Front Office,2026-11-03,
+A0100,494,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_C,FIXED,Responsable Opérations,2026-11-07,2026-11-11
+A0101,495,T000495,R6,status dans les valeurs autorisées,status,Validité,Moyenne,DONE,SYS_B,OPEN,Responsable Référentiel,2026-11-01,
+A0102,499,T000499,R6,status dans les valeurs autorisées,status,Validité,Moyenne,REJECTED,SYS_A,FIXED,Responsable Référentiel,2026-11-09,2026-11-10
+A0103,525,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_B,FIXED,Responsable Opérations,2026-11-08,2026-11-14
+A0104,532,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_B,FIXED,Responsable Opérations,2026-11-05,2026-11-09
+A0105,540,T000540,R6,status dans les valeurs autorisées,status,Validité,Moyenne,REJECTED,SYS_A,OPEN,Responsable Référentiel,2026-11-05,
+A0106,543,T000543,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-03-26 avant 2026-03-28,SYS_B,OPEN,Responsable Règlement,2026-11-06,
+A0107,548,T000548,R4,currency dans la liste autorisée,currency,Validité,Moyenne,XXX,SYS_C,OPEN,Responsable Référentiel,2026-11-09,
+A0108,554,T000022,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000022,SYS_C,OPEN,Responsable Opérations,2026-11-03,
+A0109,555,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_A,OPEN,Responsable Opérations,2026-11-03,
+A0110,572,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_A,OPEN,Responsable Opérations,2026-11-07,
+A0111,575,T000575,R3,price strictement positif,price,Validité,Haute,0.0,SYS_B,OPEN,Responsable Front Office,2026-11-07,
+A0112,591,T000591,R2,quantity strictement positive,quantity,Validité,Haute,-137,SYS_A,FIXED,Responsable Front Office,2026-11-03,2026-11-07
+A0113,593,T000433,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000433,SYS_A,OPEN,Responsable Opérations,2026-11-10,
+A0114,602,T000602,R6,status dans les valeurs autorisées,status,Validité,Moyenne,REJECTED,SYS_A,OPEN,Responsable Référentiel,2026-11-08,
+A0115,605,T000605,R3,price strictement positif,price,Validité,Haute,0.0,SYS_C,FIXED,Responsable Front Office,2026-11-05,2026-11-06
+A0116,607,T000607,R6,status dans les valeurs autorisées,status,Validité,Moyenne,DONE,SYS_A,OPEN,Responsable Référentiel,2026-11-10,
+A0117,615,T000615,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-04-04 avant 2026-04-07,SYS_B,OPEN,Responsable Règlement,2026-11-04,
+A0118,618,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_C,FIXED,Responsable Opérations,2026-11-08,2026-11-14
+A0119,619,T000596,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000596,SYS_B,FIXED,Responsable Opérations,2026-11-08,2026-11-09
+A0120,620,T000620,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-04-07 avant 2026-04-08,SYS_B,OPEN,Responsable Règlement,2026-11-02,
+A0121,623,T000623,R6,status dans les valeurs autorisées,status,Validité,Moyenne,PENDING_X,SYS_B,FIXED,Responsable Référentiel,2026-11-08,2026-11-16
+A0122,628,T000628,R4,currency dans la liste autorisée,currency,Validité,Moyenne,vide,SYS_C,OPEN,Responsable Référentiel,2026-11-02,
+A0123,632,T000632,R4,currency dans la liste autorisée,currency,Validité,Moyenne,XXX,SYS_C,OPEN,Responsable Référentiel,2026-11-03,
+A0124,638,T000372,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000372,SYS_B,OPEN,Responsable Opérations,2026-11-09,
+A0125,640,T000640,R3,price strictement positif,price,Validité,Haute,-35.36,SYS_B,OPEN,Responsable Front Office,2026-11-07,
+A0126,643,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_B,FIXED,Responsable Opérations,2026-11-07,2026-11-16
+A0127,647,T000647,R3,price strictement positif,price,Validité,Haute,-6.97,SYS_C,FIXED,Responsable Front Office,2026-11-02,2026-11-08
+A0128,655,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_A,FIXED,Responsable Opérations,2026-11-02,2026-11-07
+A0129,657,T000657,R2,quantity strictement positive,quantity,Validité,Haute,-212,SYS_C,FIXED,Responsable Front Office,2026-11-03,2026-11-08
+A0130,661,T000661,R3,price strictement positif,price,Validité,Haute,0.0,SYS_B,FIXED,Responsable Front Office,2026-11-09,2026-11-17
+A0131,667,T000667,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-04-14 avant 2026-04-17,SYS_C,OPEN,Responsable Règlement,2026-11-02,
+A0132,668,T000668,R6,status dans les valeurs autorisées,status,Validité,Moyenne,PENDING_X,SYS_B,OPEN,Responsable Référentiel,2026-11-06,
+A0133,671,T000671,R3,price strictement positif,price,Validité,Haute,-52.73,SYS_C,FIXED,Responsable Front Office,2026-11-10,2026-11-11
+A0134,672,T000672,R3,price strictement positif,price,Validité,Haute,0.0,SYS_B,FIXED,Responsable Front Office,2026-11-05,2026-11-13
+A0135,673,T000673,R6,status dans les valeurs autorisées,status,Validité,Moyenne,DONE,SYS_C,OPEN,Responsable Référentiel,2026-11-09,
+A0136,674,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_C,OPEN,Responsable Opérations,2026-11-09,
+A0137,676,T000676,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-04-14 avant 2026-04-18,SYS_C,FIXED,Responsable Règlement,2026-11-05,2026-11-10
+A0138,679,T000679,R6,status dans les valeurs autorisées,status,Validité,Moyenne,DONE,SYS_B,OPEN,Responsable Référentiel,2026-11-06,
+A0139,680,T000680,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-04-16 avant 2026-04-18,SYS_C,FIXED,Responsable Règlement,2026-11-08,2026-11-13
+A0140,684,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_B,OPEN,Responsable Opérations,2026-11-08,
+A0141,687,T000584,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000584,SYS_B,FIXED,Responsable Opérations,2026-11-03,2026-11-08
+A0142,691,T000691,R3,price strictement positif,price,Validité,Haute,-8.26,SYS_A,OPEN,Responsable Front Office,2026-11-04,
+A0143,694,T000092,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000092,SYS_B,OPEN,Responsable Opérations,2026-11-03,
+A0144,697,T000697,R2,quantity strictement positive,quantity,Validité,Haute,-159,SYS_C,OPEN,Responsable Front Office,2026-11-01,
+A0145,698,T000698,R4,currency dans la liste autorisée,currency,Validité,Moyenne,XXX,SYS_C,OPEN,Responsable Référentiel,2026-11-03,
+A0146,703,T000703,R2,quantity strictement positive,quantity,Validité,Haute,-26,SYS_A,FIXED,Responsable Front Office,2026-11-03,2026-11-07
+A0147,710,T000710,R2,quantity strictement positive,quantity,Validité,Haute,-461,SYS_C,FIXED,Responsable Front Office,2026-11-08,2026-11-14
+A0148,716,T000716,R6,status dans les valeurs autorisées,status,Validité,Moyenne,DONE,SYS_A,OPEN,Responsable Référentiel,2026-11-07,
+A0149,727,T000727,R4,currency dans la liste autorisée,currency,Validité,Moyenne,XXX,SYS_B,FIXED,Responsable Référentiel,2026-11-06,2026-11-11
+A0150,728,T000728,R6,status dans les valeurs autorisées,status,Validité,Moyenne,REJECTED,SYS_A,FIXED,Responsable Référentiel,2026-11-05,2026-11-13
+A0151,738,T000738,R4,currency dans la liste autorisée,currency,Validité,Moyenne,vide,SYS_C,FIXED,Responsable Référentiel,2026-11-04,2026-11-12
+A0152,739,T000489,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000489,SYS_C,FIXED,Responsable Opérations,2026-11-07,2026-11-16
+A0153,751,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_A,FIXED,Responsable Opérations,2026-11-10,2026-11-18
+A0154,761,T000761,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-04-27 avant 2026-04-30,SYS_B,FIXED,Responsable Règlement,2026-11-06,2026-11-11
+A0155,762,T000762,R4,currency dans la liste autorisée,currency,Validité,Moyenne,XXX,SYS_A,FIXED,Responsable Référentiel,2026-11-06,2026-11-15
+A0156,775,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_C,FIXED,Responsable Opérations,2026-11-07,2026-11-16
+A0157,782,T000782,R2,quantity strictement positive,quantity,Validité,Haute,-178,SYS_C,OPEN,Responsable Front Office,2026-11-07,
+A0158,784,T000563,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000563,SYS_A,FIXED,Responsable Opérations,2026-11-04,2026-11-08
+A0159,799,T000799,R6,status dans les valeurs autorisées,status,Validité,Moyenne,PENDING_X,SYS_B,FIXED,Responsable Référentiel,2026-11-06,2026-11-16
+A0160,801,T000801,R2,quantity strictement positive,quantity,Validité,Haute,-186,SYS_C,FIXED,Responsable Front Office,2026-11-03,2026-11-05
+A0161,802,T000802,R6,status dans les valeurs autorisées,status,Validité,Moyenne,PENDING_X,SYS_A,OPEN,Responsable Référentiel,2026-11-03,
+A0162,812,T000812,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-05-05 avant 2026-05-06,SYS_B,OPEN,Responsable Règlement,2026-11-07,
+A0163,813,T000813,R6,status dans les valeurs autorisées,status,Validité,Moyenne,REJECTED,SYS_C,FIXED,Responsable Référentiel,2026-11-01,2026-11-09
+A0164,814,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_C,OPEN,Responsable Opérations,2026-11-07,
+A0165,819,T000819,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-05-05 avant 2026-05-08,SYS_A,FIXED,Responsable Règlement,2026-11-06,2026-11-08
+A0166,821,T000821,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-05-03 avant 2026-05-08,SYS_A,OPEN,Responsable Règlement,2026-11-01,
+A0167,823,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_C,FIXED,Responsable Opérations,2026-11-09,2026-11-15
+A0168,826,T000826,R3,price strictement positif,price,Validité,Haute,-35.0,SYS_A,FIXED,Responsable Front Office,2026-11-06,2026-11-07
+A0169,827,T000827,R3,price strictement positif,price,Validité,Haute,-38.46,SYS_A,FIXED,Responsable Front Office,2026-11-04,2026-11-10
+A0170,830,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_B,FIXED,Responsable Opérations,2026-11-03,2026-11-10
+A0171,832,T000832,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-05-08 avant 2026-05-09,SYS_C,FIXED,Responsable Règlement,2026-11-10,2026-11-11
+A0172,835,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_B,OPEN,Responsable Opérations,2026-11-10,
+A0173,843,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_A,FIXED,Responsable Opérations,2026-11-05,2026-11-11
+A0174,847,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_C,OPEN,Responsable Opérations,2026-11-02,
+A0175,853,T000853,R3,price strictement positif,price,Validité,Haute,-28.85,SYS_C,FIXED,Responsable Front Office,2026-11-02,2026-11-07
+A0176,856,T000856,R4,currency dans la liste autorisée,currency,Validité,Moyenne,XXX,SYS_B,FIXED,Responsable Référentiel,2026-11-06,2026-11-07
+A0177,860,T000860,R2,quantity strictement positive,quantity,Validité,Haute,-165,SYS_B,FIXED,Responsable Front Office,2026-11-10,2026-11-20
+A0178,862,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_A,FIXED,Responsable Opérations,2026-11-04,2026-11-14
+A0179,868,T000868,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-05-12 avant 2026-05-15,SYS_C,OPEN,Responsable Règlement,2026-11-07,
+A0180,870,T000870,R3,price strictement positif,price,Validité,Haute,-79.52,SYS_C,OPEN,Responsable Front Office,2026-11-06,
+A0181,871,T000871,R6,status dans les valeurs autorisées,status,Validité,Moyenne,PENDING_X,SYS_C,FIXED,Responsable Référentiel,2026-11-09,2026-11-19
+A0182,873,T000873,R4,currency dans la liste autorisée,currency,Validité,Moyenne,XXX,SYS_C,OPEN,Responsable Référentiel,2026-11-08,
+A0183,879,T000879,R2,quantity strictement positive,quantity,Validité,Haute,-347,SYS_A,FIXED,Responsable Front Office,2026-11-01,2026-11-07
+A0184,881,T000881,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-05-13 avant 2026-05-17,SYS_A,FIXED,Responsable Règlement,2026-11-08,2026-11-15
+A0185,882,T000882,R3,price strictement positif,price,Validité,Haute,0.0,SYS_A,FIXED,Responsable Front Office,2026-11-08,2026-11-15
+A0186,888,T000888,R6,status dans les valeurs autorisées,status,Validité,Moyenne,DONE,SYS_A,OPEN,Responsable Référentiel,2026-11-03,
+A0187,891,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_C,FIXED,Responsable Opérations,2026-11-02,2026-11-04
+A0188,893,T000893,R6,status dans les valeurs autorisées,status,Validité,Moyenne,PENDING_X,SYS_C,FIXED,Responsable Référentiel,2026-11-06,2026-11-14
+A0189,894,T000894,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-05-18 avant 2026-05-19,SYS_B,FIXED,Responsable Règlement,2026-11-08,2026-11-17
+A0190,898,T000898,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-05-19 avant 2026-05-20,SYS_A,FIXED,Responsable Règlement,2026-11-08,2026-11-13
+A0191,899,T000899,R6,status dans les valeurs autorisées,status,Validité,Moyenne,PENDING_X,SYS_B,FIXED,Responsable Référentiel,2026-11-02,2026-11-05
+A0192,901,T000901,R2,quantity strictement positive,quantity,Validité,Haute,-485,SYS_B,OPEN,Responsable Front Office,2026-11-07,
+A0193,906,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_B,FIXED,Responsable Opérations,2026-11-03,2026-11-13
+A0194,910,T000910,R2,quantity strictement positive,quantity,Validité,Haute,-56,SYS_A,OPEN,Responsable Front Office,2026-11-10,
+A0195,911,T000911,R3,price strictement positif,price,Validité,Haute,0.0,SYS_A,OPEN,Responsable Front Office,2026-11-04,
+A0196,917,T000883,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000883,SYS_C,FIXED,Responsable Opérations,2026-11-06,2026-11-10
+A0197,922,T000922,R3,price strictement positif,price,Validité,Haute,-82.4,SYS_A,FIXED,Responsable Front Office,2026-11-10,2026-11-11
+A0198,926,T000926,R4,currency dans la liste autorisée,currency,Validité,Moyenne,XXX,SYS_A,FIXED,Responsable Référentiel,2026-11-07,2026-11-11
+A0199,928,T000549,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000549,SYS_A,FIXED,Responsable Opérations,2026-11-01,2026-11-11
+A0200,940,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_C,FIXED,Responsable Opérations,2026-11-01,2026-11-07
+A0201,947,T000947,R4,currency dans la liste autorisée,currency,Validité,Moyenne,XXX,SYS_C,OPEN,Responsable Référentiel,2026-11-04,
+A0202,948,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_B,FIXED,Responsable Opérations,2026-11-02,2026-11-11
+A0203,954,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_A,FIXED,Responsable Opérations,2026-11-03,2026-11-11
+A0204,955,T000955,R2,quantity strictement positive,quantity,Validité,Haute,-163,SYS_B,FIXED,Responsable Front Office,2026-11-03,2026-11-05
+A0205,960,T000960,R3,price strictement positif,price,Validité,Haute,-11.79,SYS_A,OPEN,Responsable Front Office,2026-11-10,
+A0206,967,T000916,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000916,SYS_A,FIXED,Responsable Opérations,2026-11-04,2026-11-09
+A0207,970,T000970,R6,status dans les valeurs autorisées,status,Validité,Moyenne,REJECTED,SYS_B,FIXED,Responsable Référentiel,2026-11-08,2026-11-18
+A0208,977,T000977,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-05-30 avant 2026-06-01,SYS_A,FIXED,Responsable Règlement,2026-11-03,2026-11-09
+A0209,982,T000982,R3,price strictement positif,price,Validité,Haute,-1.94,SYS_C,OPEN,Responsable Front Office,2026-11-07,
+A0210,983,T000975,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000975,SYS_A,OPEN,Responsable Opérations,2026-11-06,
+A0211,984,T000984,R6,status dans les valeurs autorisées,status,Validité,Moyenne,REJECTED,SYS_C,FIXED,Responsable Référentiel,2026-11-08,2026-11-16
+A0212,986,T000631,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000631,SYS_A,FIXED,Responsable Opérations,2026-11-02,2026-11-06
+A0213,987,T000987,R2,quantity strictement positive,quantity,Validité,Haute,-182,SYS_A,OPEN,Responsable Front Office,2026-11-01,
+A0214,988,T000988,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-05-31 avant 2026-06-04,SYS_C,OPEN,Responsable Règlement,2026-11-06,
+A0215,991,T000991,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-06-01 avant 2026-06-04,SYS_B,FIXED,Responsable Règlement,2026-11-01,2026-11-08
+A0216,996,T000996,R3,price strictement positif,price,Validité,Haute,-60.69,SYS_A,FIXED,Responsable Front Office,2026-11-03,2026-11-09
+A0217,1007,T001007,R4,currency dans la liste autorisée,currency,Validité,Moyenne,XXX,SYS_A,OPEN,Responsable Référentiel,2026-11-05,
+A0218,1009,T001009,R6,status dans les valeurs autorisées,status,Validité,Moyenne,REJECTED,SYS_B,FIXED,Responsable Référentiel,2026-11-09,2026-11-14
+A0219,1011,T001011,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-06-04 avant 2026-06-06,SYS_C,OPEN,Responsable Règlement,2026-11-02,
+A0220,1013,T000313,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000313,SYS_B,FIXED,Responsable Opérations,2026-11-01,2026-11-06
+A0221,1014,T001014,R3,price strictement positif,price,Validité,Haute,-59.95,SYS_B,OPEN,Responsable Front Office,2026-11-09,
+A0222,1021,T000084,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000084,SYS_B,FIXED,Responsable Opérations,2026-11-01,2026-11-08
+A0223,1024,T001024,R4,currency dans la liste autorisée,currency,Validité,Moyenne,vide,SYS_A,OPEN,Responsable Référentiel,2026-11-06,
+A0224,1028,T001028,R3,price strictement positif,price,Validité,Haute,-65.79,SYS_A,FIXED,Responsable Front Office,2026-11-06,2026-11-15
+A0225,1033,T001033,R6,status dans les valeurs autorisées,status,Validité,Moyenne,PENDING_X,SYS_A,FIXED,Responsable Référentiel,2026-11-05,2026-11-07
+A0226,1035,T000153,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000153,SYS_A,OPEN,Responsable Opérations,2026-11-02,
+A0227,1038,T000613,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000613,SYS_B,FIXED,Responsable Opérations,2026-11-01,2026-11-07
+A0228,1043,T001043,R6,status dans les valeurs autorisées,status,Validité,Moyenne,REJECTED,SYS_A,OPEN,Responsable Référentiel,2026-11-06,
+A0229,1045,T001045,R3,price strictement positif,price,Validité,Haute,-10.3,SYS_C,OPEN,Responsable Front Office,2026-11-03,
+A0230,1046,T001046,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-06-07 avant 2026-06-12,SYS_C,FIXED,Responsable Règlement,2026-11-01,2026-11-11
+A0231,1048,T001048,R2,quantity strictement positive,quantity,Validité,Haute,-343,SYS_B,OPEN,Responsable Front Office,2026-11-05,
+A0232,1055,T001055,R3,price strictement positif,price,Validité,Haute,-64.97,SYS_A,FIXED,Responsable Front Office,2026-11-09,2026-11-14
+A0233,1058,T000507,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000507,SYS_C,FIXED,Responsable Opérations,2026-11-01,2026-11-05
+A0234,1064,T001064,R6,status dans les valeurs autorisées,status,Validité,Moyenne,PENDING_X,SYS_A,FIXED,Responsable Référentiel,2026-11-08,2026-11-18
+A0235,1065,T001065,R6,status dans les valeurs autorisées,status,Validité,Moyenne,DONE,SYS_A,FIXED,Responsable Référentiel,2026-11-07,2026-11-17
+A0236,1068,T001068,R2,quantity strictement positive,quantity,Validité,Haute,-447,SYS_A,FIXED,Responsable Front Office,2026-11-04,2026-11-09
+A0237,1070,T000760,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000760,SYS_A,OPEN,Responsable Opérations,2026-11-02,
+A0238,1075,T001075,R2,quantity strictement positive,quantity,Validité,Haute,-35,SYS_B,FIXED,Responsable Front Office,2026-11-03,2026-11-11
+A0239,1077,T001077,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-06-15 avant 2026-06-17,SYS_A,FIXED,Responsable Règlement,2026-11-07,2026-11-12
+A0240,1080,T001080,R6,status dans les valeurs autorisées,status,Validité,Moyenne,PENDING_X,SYS_A,FIXED,Responsable Référentiel,2026-11-04,2026-11-08
+A0241,1083,T000261,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000261,SYS_A,FIXED,Responsable Opérations,2026-11-06,2026-11-10
+A0242,1086,T000170,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000170,SYS_C,FIXED,Responsable Opérations,2026-11-09,2026-11-14
+A0243,1087,T001087,R3,price strictement positif,price,Validité,Haute,-55.08,SYS_A,FIXED,Responsable Front Office,2026-11-04,2026-11-10
+A0244,1089,T001089,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-06-18 avant 2026-06-19,SYS_A,FIXED,Responsable Règlement,2026-11-02,2026-11-06
+A0245,1096,T000756,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000756,SYS_B,FIXED,Responsable Opérations,2026-11-10,2026-11-18
+A0246,1103,T001103,R3,price strictement positif,price,Validité,Haute,-41.21,SYS_B,FIXED,Responsable Front Office,2026-11-10,2026-11-11
+A0247,1106,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_A,OPEN,Responsable Opérations,2026-11-06,
+A0248,1122,T001122,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-06-21 avant 2026-06-24,SYS_A,FIXED,Responsable Règlement,2026-11-07,2026-11-17
+A0249,1126,T001126,R6,status dans les valeurs autorisées,status,Validité,Moyenne,REJECTED,SYS_B,OPEN,Responsable Référentiel,2026-11-08,
+A0250,1135,T001135,R3,price strictement positif,price,Validité,Haute,0.0,SYS_B,FIXED,Responsable Front Office,2026-11-10,2026-11-20
+A0251,1136,T001136,R2,quantity strictement positive,quantity,Validité,Haute,-149,SYS_C,FIXED,Responsable Front Office,2026-11-05,2026-11-15
+A0252,1137,T001137,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-06-21 avant 2026-06-26,SYS_B,OPEN,Responsable Règlement,2026-11-02,
+A0253,1149,T001149,R3,price strictement positif,price,Validité,Haute,-56.36,SYS_A,OPEN,Responsable Front Office,2026-11-06,
+A0254,1151,T001151,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-06-25 avant 2026-06-28,SYS_B,FIXED,Responsable Règlement,2026-11-01,2026-11-11
+A0255,1152,T001152,R6,status dans les valeurs autorisées,status,Validité,Moyenne,DONE,SYS_C,FIXED,Responsable Référentiel,2026-11-09,2026-11-15
+A0256,1156,T000021,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000021,SYS_C,FIXED,Responsable Opérations,2026-11-01,2026-11-11
+A0257,1165,T001165,R6,status dans les valeurs autorisées,status,Validité,Moyenne,REJECTED,SYS_C,FIXED,Responsable Référentiel,2026-11-08,2026-11-15
+A0258,1166,T001095,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T001095,SYS_B,FIXED,Responsable Opérations,2026-11-02,2026-11-12
+A0259,1167,T001167,R3,price strictement positif,price,Validité,Haute,-16.26,SYS_A,OPEN,Responsable Front Office,2026-11-06,
+A0260,1168,T001168,R3,price strictement positif,price,Validité,Haute,0.0,SYS_B,OPEN,Responsable Front Office,2026-11-02,
+A0261,1171,T001171,R3,price strictement positif,price,Validité,Haute,0.0,SYS_C,FIXED,Responsable Front Office,2026-11-03,2026-11-08
+A0262,1182,T001182,R3,price strictement positif,price,Validité,Haute,-24.18,SYS_C,OPEN,Responsable Front Office,2026-11-10,
+A0263,1187,T001187,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-06-27 avant 2026-07-02,SYS_C,OPEN,Responsable Règlement,2026-11-01,
+A0264,1193,T001193,R6,status dans les valeurs autorisées,status,Validité,Moyenne,DONE,SYS_A,OPEN,Responsable Référentiel,2026-11-10,
+A0265,1194,T001194,R3,price strictement positif,price,Validité,Haute,0.0,SYS_C,FIXED,Responsable Front Office,2026-11-10,2026-11-11
+A0266,1198,T001198,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-07-02 avant 2026-07-04,SYS_C,OPEN,Responsable Règlement,2026-11-05,
+A0267,1202,T001202,R3,price strictement positif,price,Validité,Haute,-46.07,SYS_B,OPEN,Responsable Front Office,2026-11-10,
+A0268,1212,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_B,FIXED,Responsable Opérations,2026-11-07,2026-11-10
+A0269,1219,T001219,R6,status dans les valeurs autorisées,status,Validité,Moyenne,PENDING_X,SYS_C,FIXED,Responsable Référentiel,2026-11-09,2026-11-13
+A0270,1225,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_A,FIXED,Responsable Opérations,2026-11-02,2026-11-03
+A0271,1227,T001227,R2,quantity strictement positive,quantity,Validité,Haute,-500,SYS_C,FIXED,Responsable Front Office,2026-11-07,2026-11-10
+A0272,1230,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_A,OPEN,Responsable Opérations,2026-11-10,
+A0273,1234,T001234,R4,currency dans la liste autorisée,currency,Validité,Moyenne,vide,SYS_B,OPEN,Responsable Référentiel,2026-11-05,
+A0274,1239,T001239,R3,price strictement positif,price,Validité,Haute,0.0,SYS_C,FIXED,Responsable Front Office,2026-11-01,2026-11-09
+A0275,1240,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_A,FIXED,Responsable Opérations,2026-11-04,2026-11-05
+A0276,1242,T001242,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-07-09 avant 2026-07-10,SYS_A,FIXED,Responsable Règlement,2026-11-08,2026-11-11
+A0277,1247,T001247,R4,currency dans la liste autorisée,currency,Validité,Moyenne,vide,SYS_A,FIXED,Responsable Référentiel,2026-11-07,2026-11-15
+A0278,1254,T000161,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000161,SYS_B,OPEN,Responsable Opérations,2026-11-05,
+A0279,1255,T000592,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000592,SYS_B,OPEN,Responsable Opérations,2026-11-01,
+A0280,1259,T001259,R2,quantity strictement positive,quantity,Validité,Haute,-424,SYS_A,FIXED,Responsable Front Office,2026-11-01,2026-11-09
+A0281,1263,T000255,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000255,SYS_B,FIXED,Responsable Opérations,2026-11-02,2026-11-06
+A0282,1267,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_B,OPEN,Responsable Opérations,2026-11-10,
+A0283,1275,T000133,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000133,SYS_B,OPEN,Responsable Opérations,2026-11-08,
+A0284,1281,T001281,R2,quantity strictement positive,quantity,Validité,Haute,-481,SYS_B,OPEN,Responsable Front Office,2026-11-04,
+A0285,1284,T001186,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T001186,SYS_B,FIXED,Responsable Opérations,2026-11-02,2026-11-03
+A0286,1293,T001293,R4,currency dans la liste autorisée,currency,Validité,Moyenne,vide,SYS_C,FIXED,Responsable Référentiel,2026-11-02,2026-11-07
+A0287,1295,T001295,R6,status dans les valeurs autorisées,status,Validité,Moyenne,PENDING_X,SYS_C,FIXED,Responsable Référentiel,2026-11-03,2026-11-11
+A0288,1299,T001299,R6,status dans les valeurs autorisées,status,Validité,Moyenne,DONE,SYS_C,FIXED,Responsable Référentiel,2026-11-07,2026-11-14
+A0289,1305,T001026,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T001026,SYS_C,FIXED,Responsable Opérations,2026-11-01,2026-11-10
+A0290,1306,T001306,R3,price strictement positif,price,Validité,Haute,-76.86,SYS_A,FIXED,Responsable Front Office,2026-11-01,2026-11-07
+A0291,1307,T000748,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000748,SYS_A,FIXED,Responsable Opérations,2026-11-05,2026-11-09
+A0292,1310,T001310,R2,quantity strictement positive,quantity,Validité,Haute,-56,SYS_B,OPEN,Responsable Front Office,2026-11-04,
+A0293,1334,T001334,R4,currency dans la liste autorisée,currency,Validité,Moyenne,XXX,SYS_B,FIXED,Responsable Référentiel,2026-11-05,2026-11-08
+A0294,1335,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_B,FIXED,Responsable Opérations,2026-11-10,2026-11-19
+A0295,1341,T001341,R6,status dans les valeurs autorisées,status,Validité,Moyenne,DONE,SYS_C,OPEN,Responsable Référentiel,2026-11-07,
+A0296,1345,T001345,R2,quantity strictement positive,quantity,Validité,Haute,-333,SYS_B,FIXED,Responsable Front Office,2026-11-09,2026-11-18
+A0297,1352,T001352,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-07-22 avant 2026-07-27,SYS_C,FIXED,Responsable Règlement,2026-11-07,2026-11-13
+A0298,1355,T001355,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-07-27 avant 2026-07-28,SYS_B,OPEN,Responsable Règlement,2026-11-03,
+A0299,1360,T000861,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000861,SYS_C,FIXED,Responsable Opérations,2026-11-09,2026-11-12
+A0300,1370,T000327,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000327,SYS_C,OPEN,Responsable Opérations,2026-11-06,
+A0301,1372,T001372,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-07-27 avant 2026-07-31,SYS_B,OPEN,Responsable Règlement,2026-11-09,
+A0302,1373,T001373,R3,price strictement positif,price,Validité,Haute,0.0,SYS_C,OPEN,Responsable Front Office,2026-11-08,
+A0303,1382,T000415,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000415,SYS_C,OPEN,Responsable Opérations,2026-11-03,
+A0304,1383,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_C,FIXED,Responsable Opérations,2026-11-10,2026-11-11
+A0305,1388,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_C,FIXED,Responsable Opérations,2026-11-07,2026-11-14
+A0306,1393,T001393,R3,price strictement positif,price,Validité,Haute,-75.47,SYS_A,FIXED,Responsable Front Office,2026-11-03,2026-11-06
+A0307,1395,T001395,R6,status dans les valeurs autorisées,status,Validité,Moyenne,PENDING_X,SYS_A,FIXED,Responsable Référentiel,2026-11-08,2026-11-18
+A0308,1404,T001404,R3,price strictement positif,price,Validité,Haute,0.0,SYS_B,FIXED,Responsable Front Office,2026-11-06,2026-11-10
+A0309,1405,T001405,R3,price strictement positif,price,Validité,Haute,-40.01,SYS_C,FIXED,Responsable Front Office,2026-11-07,2026-11-09
+A0310,1406,T001406,R6,status dans les valeurs autorisées,status,Validité,Moyenne,DONE,SYS_A,OPEN,Responsable Référentiel,2026-11-05,
+A0311,1412,T001211,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T001211,SYS_C,OPEN,Responsable Opérations,2026-11-09,
+A0312,1413,T001413,R3,price strictement positif,price,Validité,Haute,-36.91,SYS_C,FIXED,Responsable Front Office,2026-11-07,2026-11-14
+A0313,1415,T001415,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-08-06 avant 2026-08-07,SYS_A,OPEN,Responsable Règlement,2026-11-05,
+A0314,1421,T001421,R2,quantity strictement positive,quantity,Validité,Haute,-187,SYS_C,OPEN,Responsable Front Office,2026-11-02,
+A0315,1430,T000909,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000909,SYS_C,OPEN,Responsable Opérations,2026-11-01,
+A0316,1436,T001384,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T001384,SYS_A,OPEN,Responsable Opérations,2026-11-03,
+A0317,1438,T001438,R6,status dans les valeurs autorisées,status,Validité,Moyenne,DONE,SYS_C,FIXED,Responsable Référentiel,2026-11-09,2026-11-14
+A0318,1440,T001440,R2,quantity strictement positive,quantity,Validité,Haute,-379,SYS_C,OPEN,Responsable Front Office,2026-11-01,
+A0319,1442,T001442,R4,currency dans la liste autorisée,currency,Validité,Moyenne,XXX,SYS_A,OPEN,Responsable Référentiel,2026-11-05,
+A0320,1443,T001443,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-08-10 avant 2026-08-11,SYS_A,FIXED,Responsable Règlement,2026-11-07,2026-11-13
+A0321,1444,T001184,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T001184,SYS_B,FIXED,Responsable Opérations,2026-11-02,2026-11-10
+A0322,1445,T001010,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T001010,SYS_A,FIXED,Responsable Opérations,2026-11-05,2026-11-14
+A0323,1448,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_B,OPEN,Responsable Opérations,2026-11-04,
+A0324,1452,T001452,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-08-09 avant 2026-08-13,SYS_C,FIXED,Responsable Règlement,2026-11-08,2026-11-16
+A0325,1453,T001453,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-08-11 avant 2026-08-13,SYS_A,FIXED,Responsable Règlement,2026-11-08,2026-11-17
+A0326,1455,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_B,FIXED,Responsable Opérations,2026-11-08,2026-11-15
+A0327,1458,T001458,R6,status dans les valeurs autorisées,status,Validité,Moyenne,PENDING_X,SYS_B,FIXED,Responsable Référentiel,2026-11-09,2026-11-13
+A0328,1460,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_A,OPEN,Responsable Opérations,2026-11-08,
+A0329,1470,T001470,R2,quantity strictement positive,quantity,Validité,Haute,-78,SYS_B,FIXED,Responsable Front Office,2026-11-03,2026-11-06
+A0330,1472,T001472,R3,price strictement positif,price,Validité,Haute,0.0,SYS_C,OPEN,Responsable Front Office,2026-11-04,
+A0331,1480,T001480,R4,currency dans la liste autorisée,currency,Validité,Moyenne,vide,SYS_C,OPEN,Responsable Référentiel,2026-11-05,
+A0332,1483,T001483,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-08-12 avant 2026-08-16,SYS_C,OPEN,Responsable Règlement,2026-11-01,
+A0333,1492,T000895,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000895,SYS_C,OPEN,Responsable Opérations,2026-11-09,
+A0334,1499,T001499,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-08-15 avant 2026-08-18,SYS_A,FIXED,Responsable Règlement,2026-11-10,2026-11-20
+A0335,1504,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_B,OPEN,Responsable Opérations,2026-11-07,
+A0336,1507,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_B,FIXED,Responsable Opérations,2026-11-05,2026-11-14
+A0337,1511,T001511,R2,quantity strictement positive,quantity,Validité,Haute,-38,SYS_B,OPEN,Responsable Front Office,2026-11-05,
+A0338,1513,T001513,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-08-19 avant 2026-08-20,SYS_A,OPEN,Responsable Règlement,2026-11-10,
+A0339,1520,T000159,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000159,SYS_C,FIXED,Responsable Opérations,2026-11-01,2026-11-02
+A0340,1527,T001527,R6,status dans les valeurs autorisées,status,Validité,Moyenne,REJECTED,SYS_B,FIXED,Responsable Référentiel,2026-11-05,2026-11-09
+A0341,1533,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_A,FIXED,Responsable Opérations,2026-11-10,2026-11-17
+A0342,1537,T001537,R6,status dans les valeurs autorisées,status,Validité,Moyenne,DONE,SYS_B,OPEN,Responsable Référentiel,2026-11-04,
+A0343,1540,T001540,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-08-21 avant 2026-08-25,SYS_A,FIXED,Responsable Règlement,2026-11-04,2026-11-11
+A0344,1545,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_C,FIXED,Responsable Opérations,2026-11-09,2026-11-19
+A0345,1547,T001547,R3,price strictement positif,price,Validité,Haute,0.0,SYS_C,FIXED,Responsable Front Office,2026-11-05,2026-11-08
+A0346,1554,T000234,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000234,SYS_B,OPEN,Responsable Opérations,2026-11-08,
+A0347,1555,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_A,FIXED,Responsable Opérations,2026-11-07,2026-11-15
+A0348,1566,T001566,R3,price strictement positif,price,Validité,Haute,-84.77,SYS_A,FIXED,Responsable Front Office,2026-11-03,2026-11-12
+A0349,1567,T001567,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-08-23 avant 2026-08-28,SYS_C,FIXED,Responsable Règlement,2026-11-01,2026-11-03
+A0350,1570,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_A,FIXED,Responsable Opérations,2026-11-02,2026-11-10
+A0351,1572,T001572,R3,price strictement positif,price,Validité,Haute,-1.64,SYS_C,FIXED,Responsable Front Office,2026-11-07,2026-11-08
+A0352,1576,T001576,R2,quantity strictement positive,quantity,Validité,Haute,-301,SYS_B,OPEN,Responsable Front Office,2026-11-05,
+A0353,1587,T001587,R4,currency dans la liste autorisée,currency,Validité,Moyenne,vide,SYS_A,FIXED,Responsable Référentiel,2026-11-01,2026-11-04
+A0354,1589,T001589,R2,quantity strictement positive,quantity,Validité,Haute,-24,SYS_A,FIXED,Responsable Front Office,2026-11-05,2026-11-06
+A0355,1593,T001593,R3,price strictement positif,price,Validité,Haute,-42.73,SYS_C,OPEN,Responsable Front Office,2026-11-07,
+A0356,1594,T001594,R3,price strictement positif,price,Validité,Haute,-12.46,SYS_C,FIXED,Responsable Front Office,2026-11-02,2026-11-09
+A0357,1597,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_A,FIXED,Responsable Opérations,2026-11-02,2026-11-04
+A0358,1598,T001598,R3,price strictement positif,price,Validité,Haute,0.0,SYS_A,FIXED,Responsable Front Office,2026-11-05,2026-11-14
+A0359,1602,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_A,FIXED,Responsable Opérations,2026-11-10,2026-11-13
+A0360,1606,T001606,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-08-28 avant 2026-09-02,SYS_B,OPEN,Responsable Règlement,2026-11-09,
+A0361,1610,T001610,R2,quantity strictement positive,quantity,Validité,Haute,-33,SYS_B,FIXED,Responsable Front Office,2026-11-10,2026-11-18
+A0362,1614,T001614,R6,status dans les valeurs autorisées,status,Validité,Moyenne,REJECTED,SYS_A,FIXED,Responsable Référentiel,2026-11-10,2026-11-16
+A0363,1624,T001624,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-08-31 avant 2026-09-05,SYS_B,FIXED,Responsable Règlement,2026-11-02,2026-11-05
+A0364,1625,T001625,R3,price strictement positif,price,Validité,Haute,-48.38,SYS_C,OPEN,Responsable Front Office,2026-11-07,
+A0365,1627,T001627,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-08-31 avant 2026-09-05,SYS_A,FIXED,Responsable Règlement,2026-11-01,2026-11-04
+A0366,1632,T001632,R4,currency dans la liste autorisée,currency,Validité,Moyenne,XXX,SYS_A,OPEN,Responsable Référentiel,2026-11-05,
+A0367,1633,T000903,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000903,SYS_A,FIXED,Responsable Opérations,2026-11-08,2026-11-15
+A0368,1636,T001636,R4,currency dans la liste autorisée,currency,Validité,Moyenne,XXX,SYS_C,FIXED,Responsable Référentiel,2026-11-05,2026-11-10
+A0369,1638,T001638,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-09-05 avant 2026-09-08,SYS_B,OPEN,Responsable Règlement,2026-11-06,
+A0370,1642,T001642,R4,currency dans la liste autorisée,currency,Validité,Moyenne,XXX,SYS_B,FIXED,Responsable Référentiel,2026-11-02,2026-11-12
+A0371,1645,T001645,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-09-07 avant 2026-09-09,SYS_A,FIXED,Responsable Règlement,2026-11-01,2026-11-05
+A0372,1649,T001649,R3,price strictement positif,price,Validité,Haute,-89.02,SYS_B,FIXED,Responsable Front Office,2026-11-09,2026-11-10
+A0373,1668,T000920,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000920,SYS_C,FIXED,Responsable Opérations,2026-11-01,2026-11-05
+A0374,1677,T001677,R3,price strictement positif,price,Validité,Haute,-77.24,SYS_B,FIXED,Responsable Front Office,2026-11-03,2026-11-07
+A0375,1684,T001684,R3,price strictement positif,price,Validité,Haute,-94.84,SYS_B,FIXED,Responsable Front Office,2026-11-07,2026-11-12
+A0376,1687,T000203,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000203,SYS_A,FIXED,Responsable Opérations,2026-11-07,2026-11-09
+A0377,1690,T001690,R2,quantity strictement positive,quantity,Validité,Haute,-328,SYS_C,OPEN,Responsable Front Office,2026-11-09,
+A0378,1700,T000105,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000105,SYS_C,FIXED,Responsable Opérations,2026-11-03,2026-11-08
+A0379,1702,T001702,R3,price strictement positif,price,Validité,Haute,-27.24,SYS_A,FIXED,Responsable Front Office,2026-11-04,2026-11-13
+A0380,1705,T001705,R4,currency dans la liste autorisée,currency,Validité,Moyenne,XXX,SYS_C,FIXED,Responsable Référentiel,2026-11-10,2026-11-13
+A0381,1723,T001431,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T001431,SYS_C,FIXED,Responsable Opérations,2026-11-06,2026-11-10
+A0382,1724,T001724,R3,price strictement positif,price,Validité,Haute,0.0,SYS_A,FIXED,Responsable Front Office,2026-11-10,2026-11-12
+A0383,1734,T001734,R2,quantity strictement positive,quantity,Validité,Haute,-495,SYS_C,OPEN,Responsable Front Office,2026-11-04,
+A0384,1737,T001737,R3,price strictement positif,price,Validité,Haute,0.0,SYS_B,OPEN,Responsable Front Office,2026-11-09,
+A0385,1740,T001740,R6,status dans les valeurs autorisées,status,Validité,Moyenne,DONE,SYS_A,FIXED,Responsable Référentiel,2026-11-10,2026-11-16
+A0386,1756,T001756,R6,status dans les valeurs autorisées,status,Validité,Moyenne,REJECTED,SYS_B,OPEN,Responsable Référentiel,2026-11-04,
+A0387,1761,T001761,R6,status dans les valeurs autorisées,status,Validité,Moyenne,DONE,SYS_C,OPEN,Responsable Référentiel,2026-11-07,
+A0388,1762,T001762,R4,currency dans la liste autorisée,currency,Validité,Moyenne,vide,SYS_C,FIXED,Responsable Référentiel,2026-11-02,2026-11-03
+A0389,1764,T001764,R2,quantity strictement positive,quantity,Validité,Haute,-426,SYS_C,FIXED,Responsable Front Office,2026-11-09,2026-11-13
+A0390,1768,T001768,R2,quantity strictement positive,quantity,Validité,Haute,-489,SYS_B,OPEN,Responsable Front Office,2026-11-07,
+A0391,1773,T000686,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000686,SYS_C,OPEN,Responsable Opérations,2026-11-06,
+A0392,1781,T001781,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-09-28 avant 2026-09-30,SYS_C,FIXED,Responsable Règlement,2026-11-09,2026-11-18
+A0393,1804,T001804,R6,status dans les valeurs autorisées,status,Validité,Moyenne,REJECTED,SYS_A,FIXED,Responsable Référentiel,2026-11-09,2026-11-11
+A0394,1806,T001806,R3,price strictement positif,price,Validité,Haute,-62.06,SYS_B,OPEN,Responsable Front Office,2026-11-02,
+A0395,1807,T001807,R2,quantity strictement positive,quantity,Validité,Haute,-345,SYS_B,OPEN,Responsable Front Office,2026-11-07,
+A0396,1812,T001812,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-10-03 avant 2026-10-05,SYS_B,FIXED,Responsable Règlement,2026-11-04,2026-11-14
+A0397,1813,T000692,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000692,SYS_C,FIXED,Responsable Opérations,2026-11-06,2026-11-09
+A0398,1815,T001815,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-10-04 avant 2026-10-06,SYS_C,OPEN,Responsable Règlement,2026-11-07,
+A0399,1816,T001047,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T001047,SYS_A,OPEN,Responsable Opérations,2026-11-04,
+A0400,1822,T001822,R6,status dans les valeurs autorisées,status,Validité,Moyenne,REJECTED,SYS_C,OPEN,Responsable Référentiel,2026-11-02,
+A0401,1825,T001825,R2,quantity strictement positive,quantity,Validité,Haute,-284,SYS_A,FIXED,Responsable Front Office,2026-11-05,2026-11-12
+A0402,1840,T000068,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000068,SYS_C,FIXED,Responsable Opérations,2026-11-08,2026-11-09
+A0403,1846,T000428,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T000428,SYS_A,FIXED,Responsable Opérations,2026-11-06,2026-11-09
+A0404,1852,T001852,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-10-09 avant 2026-10-10,SYS_B,FIXED,Responsable Règlement,2026-11-01,2026-11-09
+A0405,1860,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_A,FIXED,Responsable Opérations,2026-11-06,2026-11-12
+A0406,1863,T001863,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-10-08 avant 2026-10-12,SYS_B,OPEN,Responsable Règlement,2026-11-07,
+A0407,1866,T001866,R4,currency dans la liste autorisée,currency,Validité,Moyenne,vide,SYS_C,FIXED,Responsable Référentiel,2026-11-10,2026-11-14
+A0408,1882,T001882,R2,quantity strictement positive,quantity,Validité,Haute,-159,SYS_B,FIXED,Responsable Front Office,2026-11-02,2026-11-04
+A0409,1884,T001884,R3,price strictement positif,price,Validité,Haute,-14.97,SYS_C,FIXED,Responsable Front Office,2026-11-10,2026-11-12
+A0410,1890,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_C,OPEN,Responsable Opérations,2026-11-09,
+A0411,1893,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_A,FIXED,Responsable Opérations,2026-11-01,2026-11-09
+A0412,1894,T001894,R2,quantity strictement positive,quantity,Validité,Haute,-81,SYS_B,FIXED,Responsable Front Office,2026-11-03,2026-11-09
+A0413,1899,T001195,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T001195,SYS_A,FIXED,Responsable Opérations,2026-11-04,2026-11-11
+A0414,1900,T001900,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-10-16 avant 2026-10-17,SYS_C,OPEN,Responsable Règlement,2026-11-04,
+A0415,1903,T001903,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-10-12 avant 2026-10-17,SYS_A,FIXED,Responsable Règlement,2026-11-01,2026-11-11
+A0416,1905,T001905,R6,status dans les valeurs autorisées,status,Validité,Moyenne,DONE,SYS_C,FIXED,Responsable Référentiel,2026-11-06,2026-11-09
+A0417,1907,T001907,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-10-14 avant 2026-10-18,SYS_A,FIXED,Responsable Règlement,2026-11-07,2026-11-10
+A0418,1909,T001313,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T001313,SYS_C,FIXED,Responsable Opérations,2026-11-08,2026-11-12
+A0419,1918,T001918,R4,currency dans la liste autorisée,currency,Validité,Moyenne,vide,SYS_A,FIXED,Responsable Référentiel,2026-11-03,2026-11-05
+A0420,1923,T001369,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T001369,SYS_B,FIXED,Responsable Opérations,2026-11-05,2026-11-09
+A0421,1930,T001930,R2,quantity strictement positive,quantity,Validité,Haute,-340,SYS_B,FIXED,Responsable Front Office,2026-11-09,2026-11-13
+A0422,1933,T001933,R4,currency dans la liste autorisée,currency,Validité,Moyenne,XXX,SYS_C,OPEN,Responsable Référentiel,2026-11-10,
+A0423,1941,T001941,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-10-20 avant 2026-10-23,SYS_C,FIXED,Responsable Règlement,2026-11-01,2026-11-03
+A0424,1945,T001945,R4,currency dans la liste autorisée,currency,Validité,Moyenne,XXX,SYS_A,FIXED,Responsable Référentiel,2026-11-01,2026-11-08
+A0425,1951,T001264,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,doublon T001264,SYS_A,OPEN,Responsable Opérations,2026-11-03,
+A0426,1953,T001953,R3,price strictement positif,price,Validité,Haute,-8.47,SYS_B,FIXED,Responsable Front Office,2026-11-07,2026-11-09
+A0427,1957,T001957,R2,quantity strictement positive,quantity,Validité,Haute,-435,SYS_A,OPEN,Responsable Front Office,2026-11-07,
+A0428,1960,T001960,R6,status dans les valeurs autorisées,status,Validité,Moyenne,PENDING_X,SYS_C,FIXED,Responsable Référentiel,2026-11-07,2026-11-15
+A0429,1970,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_C,FIXED,Responsable Opérations,2026-11-09,2026-11-11
+A0430,1974,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_C,FIXED,Responsable Opérations,2026-11-01,2026-11-09
+A0431,1978,T001978,R3,price strictement positif,price,Validité,Haute,-29.5,SYS_B,OPEN,Responsable Front Office,2026-11-06,
+A0432,1983,T001983,R2,quantity strictement positive,quantity,Validité,Haute,-255,SYS_A,OPEN,Responsable Front Office,2026-11-08,
+A0433,1986,T001986,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-10-28 avant 2026-10-29,SYS_C,OPEN,Responsable Règlement,2026-11-08,
+A0434,1989,T001989,R5,settlement_date non antérieure à trade_date,settlement_date,Cohérence,Haute,2026-10-29 avant 2026-10-30,SYS_A,OPEN,Responsable Règlement,2026-11-08,
+A0435,1996,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_A,OPEN,Responsable Opérations,2026-11-04,
+A0436,2000,,R1,trade_id renseigné et unique,trade_id,"Complétude, unicité",Haute,vide,SYS_B,OPEN,Responsable Opérations,2026-11-04,
