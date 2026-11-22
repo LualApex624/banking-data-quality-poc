@@ -143,6 +143,8 @@ Ce que contiennent les fichiers :
 
 Fichiers : `prepare_dashboard.py`, `dashboard_donnees.xlsx`, `dashboard/mesures.dax`
 
+Statut : données importées et relation corrigée dans Power BI en ligne, mesures et visuels pas encore créés. L'étape est mise en pause pour avancer sur le processus et le README, puis reprise ensuite. Tout ce qu'il faut pour la reprendre est dans le dépôt.
+
 Ce que fait chaque fichier :
 * `prepare_dashboard.py` fabrique `dashboard_donnees.xlsx` à partir de `trades.csv` et `anomalies.csv`
 * `dashboard_donnees.xlsx` contient deux tables Excel : `operations` (2 000 lignes, avec `row_id` et `trade_month` en plus) et `anomalies` (436 lignes). Le `trade_id` et le `source_system` ont été retirés de `anomalies`, car ils vivent déjà dans `operations`
@@ -201,6 +203,34 @@ Si un chiffre diffère, la cause la plus probable est la relation entre les deux
 
 Si l'option d'édition du modèle n'apparaît pas ou si la relation ou les mesures ne peuvent pas être créées, c'est le plan B du cahier des charges : un dashboard en Python avec Plotly, qui reprend les mêmes huit indicateurs et les mêmes filtres.
 
+## Étape 8. Processus BPMN
+
+Fichier : `processus.bpmn`
+
+Ce que décrit le diagramme : ce qui se passe quand les contrôles trouvent une anomalie, de l'arrivée du lot jusqu'à la clôture. Il tient dans un seul participant avec trois couloirs, un par rôle : Opérations, Data Quality, Responsable de la donnée.
+
+Le déroulé :
+1. Un lot de transactions arrive (Opérations). Data Quality exécute les contrôles R1 à R6.
+2. **Décision : anomalie détectée ?** Si non, le lot est conforme et le processus s'arrête.
+3. Si oui, Data Quality qualifie l'anomalie (règle, criticité) puis l'attribue au responsable de la donnée.
+4. Le responsable analyse la cause. Opérations corrige la donnée à la source.
+5. Data Quality relance le contrôle sur les lignes corrigées.
+6. **Décision : anomalie corrigée ?** Si non, retour à l'analyse de la cause. Si oui, le responsable valide la clôture.
+
+Comment l'ouvrir : sur demo.bpmn.io, glisser le fichier dans la page, ou passer par le bouton d'ouverture. Le fichier contient aussi les coordonnées du dessin, donc il s'affiche tel quel.
+
+À retenir :
+* **Les couloirs montrent qui fait quoi.** Chaque flèche qui traverse un couloir est une passation entre deux équipes. C'est là qu'un processus réel se grippe : une anomalie attribuée à personne, une correction jamais signalée. Sur le chemin principal, jusqu'à la clôture, il y a cinq passations, à pouvoir citer en entretien.
+* **La passerelle exclusive ouvre un seul chemin.** Chaque sortie porte une étiquette (Oui, Non), sinon le diagramme est ambigu. Le critère du cahier des charges est qu'il y ait au moins une décision et une boucle de recontrôle : il y en a deux et une.
+* **Pourquoi la boucle revient à l'analyse et pas à la correction.** Si le recontrôle échoue, c'est que la cause n'était pas la bonne. Corriger une deuxième fois la même chose ne servirait à rien. C'est un choix de modélisation, et on peut le discuter.
+* **Tâche de service et tâche utilisateur.** L'engrenage marque une étape automatique (les contrôles, le recontrôle), le bonhomme une étape humaine. On voit d'un coup d'œil quelle part du processus est déjà automatisée.
+* **Le lien avec le reste du projet.** L'étape de détection correspond à `rules.py`. La qualification utilise la criticité du dictionnaire. Les statuts `OPEN` et `FIXED` et les dates de `anomalies.csv` suivent ce processus : `detected_date` à la détection, `resolved_date` à la clôture. Le cycle de vie simulé n'est donc pas arbitraire.
+* **Limites à assumer.** Pas de délai maximal de traitement, pas d'escalade quand une anomalie critique traîne, et le même chemin pour toutes les criticités. C'est une base à compléter avec l'équipe, pas un processus validé.
+
+À faire de ta main :
+* Ouvre `processus.bpmn` dans bpmn.io, déplace un élément et renomme une étape avec tes mots, pour t'assurer de savoir l'éditer.
+* Exporte l'image (SVG depuis demo.bpmn.io) et enregistre-la sous `processus.svg` à la racine du projet. Si le cahier des charges exige du PNG, je convertis.
+
 ## Historique des commits
 
 1. Initialise le dépôt avec l'environnement Python
@@ -226,3 +256,5 @@ Si l'option d'édition du modèle n'apparaît pas ou si la relation ou les mesur
 21. Ajoute le classeur de données du dashboard
 22. Ajoute les mesures DAX du dashboard
 23. Documente l'étape 7 dans le guide
+24. Ajoute le processus BPMN de traitement des anomalies
+25. Documente l'étape 8 et la pause de l'étape 7 dans le guide
