@@ -122,6 +122,23 @@ Les cinq données critiques sont `trade_id`, `counterparty_id`, `trade_date`, `s
 * **Responsables fictifs.** Ce sont les mêmes intitulés que dans `anomalies.csv`, pour que le dictionnaire, le journal et le dashboard racontent la même chose.
 * **À faire de ta main.** Relis les définitions métier et les justifications des criticités, et reformule-les avec tes mots. C'est ta réponse à la question « pourquoi ces criticités ? », elle doit sonner comme toi.
 
+## Étape 6. Informatica, plan B appliqué
+
+Fichiers : `informatica_workflow.md`, `reconciliation.xlsx`
+
+Ce qui s'est passé : l'organisation Informatica n'a que le Hosted Agent comme environnement d'exécution. Lire un CSV local exige un Secure Agent, qui s'installe sous Windows ou Linux et pas sur ce Mac. Les connecteurs de l'essai ne comprennent aucun stockage cloud de fichiers. Le cahier des charges prévoit ce cas : le plan B documente les règles et le workflow, et montre l'implémentation Python et SQL.
+
+Ce que contiennent les fichiers :
+* `informatica_workflow.md` décrit le mapping complet, transformation par transformation, avec l'expression de chaque règle, le résultat attendu et les points de vigilance. Il dit clairement que rien n'a été exécuté.
+* `reconciliation.xlsx` contient les colonnes injectées, Python et SQL remplies, et une colonne Informatica volontairement vide, avec la raison inscrite dans le fichier.
+
+À retenir :
+* **Hosted Agent et Secure Agent.** Le Hosted Agent tourne chez Informatica et ne voit que des sources cloud. Le Secure Agent tourne dans l'infrastructure de l'entreprise, au plus près des données. En banque, les données ne quittent pas le réseau interne, c'est pour cela que ce second modèle existe. C'est l'enseignement concret à retenir pour l'entretien, et il vient d'une vraie constatation.
+* **Les règles se traduisent presque mot pour mot.** `IIF`, `ISNULL`, `IN` et `DATE_COMPARE` jouent le rôle de `WHERE`, `IS NULL`, `IN` et de la comparaison de dates en SQL. Seul le doublon demande une construction à part, avec un Sorter et une variable qui garde l'identifiant précédent.
+* **Un mapping sépare les flux.** Le Router envoie chaque ligne vers un groupe conforme ou vers un groupe par règle violée, ce qui produit à la fois le jeu nettoyé et le journal d'anomalies.
+* **Ce qui est assumé.** Les expressions n'ont pas été testées dans l'outil. Il faut le dire tel quel et ne pas présenter ce travail comme une exécution.
+* **Si tu veux quand même manipuler l'outil.** Une base MySQL gratuite hébergée chez un tiers pourrait servir de source au Hosted Agent. Cela demande de créer un compte externe et rien ne garantit que l'essai le permette, donc c'est une option, pas une étape.
+
 ## Historique des commits
 
 1. Initialise le dépôt avec l'environnement Python
@@ -139,3 +156,7 @@ Les cinq données critiques sont `trade_id`, `counterparty_id`, `trade_date`, `s
 13. Ajoute openpyxl aux dépendances
 14. Ajoute le dictionnaire de données
 15. Documente l'étape 5 dans le guide
+16. Ajoute le tableau de réconciliation, colonne Informatica à compléter
+17. Documente le workflow Informatica prévu
+18. Explique l'absence de résultats Informatica dans la réconciliation
+19. Documente l'étape 6 dans le guide
