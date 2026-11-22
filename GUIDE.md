@@ -231,6 +231,18 @@ Comment l'ouvrir : sur demo.bpmn.io, glisser le fichier dans la page, ou passer 
 * Ouvre `processus.bpmn` dans bpmn.io, déplace un élément et renomme une étape avec tes mots, pour t'assurer de savoir l'éditer.
 * Exporte l'image (SVG depuis demo.bpmn.io) et enregistre-la sous `processus.svg` à la racine du projet. Si le cahier des charges exige du PNG, je convertis.
 
+## Étape 9. README et page « appris, limites, questions »
+
+Fichiers : `README.md`, `appris_limites_questions.md`
+
+Le README tient sur une page : ce que fait le projet, les résultats, le statut de chaque outil avec la raison, la commande pour tout relancer. La page `appris_limites_questions.md` regroupe ce qui a été appris, ce que le projet ne prouve pas, et les questions à poser à l'équipe.
+
+À retenir :
+* **Le statut de chaque outil est dit sans arrondir.** Informatica est conçu et pas exécuté, Power BI est en cours, Zeenea n'a pas été accessible. C'est ce qui rend le reste crédible.
+* **Les commandes du README ont été rejouées.** Les trois scripts relancés depuis zéro redonnent exactement les mêmes fichiers.
+* **Les limites sont une force à l'oral.** Dire que 100 % de détection est vrai par construction, puisque les erreurs sont injectées par moi, montre qu'on sait ce que le résultat prouve.
+* **À faire de ta main.** Relis les deux fichiers et reformule avec tes mots, surtout la page « appris », qui doit refléter ce que tu as vraiment vécu.
+
 ## Historique des commits
 
 1. Initialise le dépôt avec l'environnement Python
@@ -258,3 +270,6 @@ Comment l'ouvrir : sur demo.bpmn.io, glisser le fichier dans la page, ou passer 
 23. Documente l'étape 7 dans le guide
 24. Ajoute le processus BPMN de traitement des anomalies
 25. Documente l'étape 8 et la pause de l'étape 7 dans le guide
+26. Ajoute le README
+27. Ajoute la page appris, limites et questions
+28. Documente l'étape 9 dans le guide
