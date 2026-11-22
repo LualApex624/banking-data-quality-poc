@@ -104,6 +104,24 @@ Résultat obtenu : 436 couples (ligne, règle) en Python, 436 en SQL, aucune dif
 * **Types explicites à l'import.** Les colonnes sont déclarées une par une (`DATE`, `BIGINT`, `DOUBLE`). C'est le même réflexe qu'à l'import dans Informatica : vérifier les types avant d'appliquer les règles. Un type mal détecté fausse tout ce qui suit.
 * **`row_id` en SQL.** `row_number() OVER ()` reproduit l'ordre du fichier. Le script de comparaison le confirme, puisque tous les couples concordent.
 
+## Étape 5. Dictionnaire de données
+
+Fichier : `dictionnaire_donnees.xlsx`
+
+Contenu :
+* feuille `Champs` : les 10 champs du CSV, avec définition métier, type, valeurs ou format, source, responsable fictif, donnée critique (oui ou non) et règle associée
+* feuille `Règles` : les six règles avec leur dimension, leur criticité et une justification de cette criticité
+
+Les cinq données critiques sont `trade_id`, `counterparty_id`, `trade_date`, `settlement_date` et `price`. Elles sont surlignées dans le fichier.
+
+À retenir :
+* **Le dictionnaire joue le rôle d'un catalogue.** Zeenea fait industriellement ce que fait ce fichier : décrire chaque donnée, dire d'où elle vient, qui en répond, si elle est critique et quelles règles la contrôlent. En construisant ces colonnes à la main, on voit quelles métadonnées un catalogue doit gérer.
+* **Donnée critique et criticité d'une règle sont deux notions distinctes.** Une donnée critique est une désignation de gouvernance : elle alimente des processus ou des rapports importants et on la surveille de près. La criticité d'une règle mesure l'impact d'une erreur sur ce champ. Les deux se recoupent mais ne sont pas identiques.
+* **Point à anticiper en entretien.** `price` est une donnée critique mais pas `quantity`, alors que R2 et R3 ont toutes deux une criticité Haute. La justification est dans la feuille `Règles` : quantité et prix déterminent ensemble le montant, donc une erreur sur l'un ou l'autre a un impact fort. Mais le choix de ne retenir que cinq données critiques laisse `quantity` de côté, et on peut le discuter. Il vaut mieux le dire soi-même que se le faire demander.
+* **`counterparty_id` est critique mais sans règle.** Vérifier qu'une contrepartie existe demande un référentiel de contreparties, qui est hors périmètre. C'est une limite à nommer clairement dans le README.
+* **Responsables fictifs.** Ce sont les mêmes intitulés que dans `anomalies.csv`, pour que le dictionnaire, le journal et le dashboard racontent la même chose.
+* **À faire de ta main.** Relis les définitions métier et les justifications des criticités, et reformule-les avec tes mots. C'est ta réponse à la question « pourquoi ces criticités ? », elle doit sonner comme toi.
+
 ## Historique des commits
 
 1. Initialise le dépôt avec l'environnement Python
@@ -118,3 +136,6 @@ Résultat obtenu : 436 couples (ligne, règle) en Python, 436 en SQL, aucune dif
 10. Réécrit les six règles en SQL avec DuckDB
 11. Ajoute la comparaison ligne à ligne entre Python et SQL
 12. Documente l'étape 4 dans le guide
+13. Ajoute openpyxl aux dépendances
+14. Ajoute le dictionnaire de données
+15. Documente l'étape 5 dans le guide
