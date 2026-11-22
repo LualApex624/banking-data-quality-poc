@@ -87,6 +87,23 @@ Résultat obtenu :
 * **Limite de R5.** Une date absente ou illisible ne serait pas signalée, car on ne peut pas la comparer. Les dates invalides au format texte sont hors périmètre dans le cahier des charges.
 * **`row_id`** est la position de la ligne dans `trades.csv`, en partant de 1. C'est la seule clé fiable quand le `trade_id` est vide ou en doublon, et c'est elle qui permettra de rapprocher les résultats du SQL et d'Informatica.
 
+## Étape 4. Règles de qualité en SQL
+
+Fichiers : `rules.sql`, `compare_sql.py`
+
+Ce que font les fichiers :
+* `rules.sql` charge le CSV dans DuckDB avec des types explicites, applique les six règles et affiche le nombre d'anomalies par règle, avec le même libellé et la même criticité qu'en Python
+* `compare_sql.py` exécute `rules.sql` et le compare à `anomalies.csv` couple par couple, pas seulement en totaux
+
+Résultat obtenu : 436 couples (ligne, règle) en Python, 436 en SQL, aucune différence dans un sens ou dans l'autre.
+
+À retenir :
+* **Comparer les lignes, pas les totaux.** Deux méthodes peuvent trouver 140 anomalies sur R1 en se trompant sur des lignes différentes. La comparaison couple par couple le détecte, un simple total non.
+* **`NULL NOT IN (...)` ne renvoie pas vrai.** En SQL, comparer une valeur absente à une liste donne `NULL`, et un `WHERE` rejette `NULL`. La version naïve de R4 ne trouve que 24 anomalies au lieu de 41, parce qu'elle rate les 17 devises vides. D'où le `IS NULL OR` explicite. C'est le même piège que `NaN` en pandas, avec un comportement opposé.
+* **Le doublon en SQL.** `row_number() OVER (PARTITION BY trade_id ORDER BY row_id)` numérote les occurrences d'un même identifiant. Toute ligne dont le numéro dépasse 1 est une répétition, ce qui revient à garder la première occurrence. Sans le filtre `trade_id IS NOT NULL`, les identifiants vides seraient traités comme un même identifiant répété : 139 doublons au lieu de 71.
+* **Types explicites à l'import.** Les colonnes sont déclarées une par une (`DATE`, `BIGINT`, `DOUBLE`). C'est le même réflexe qu'à l'import dans Informatica : vérifier les types avant d'appliquer les règles. Un type mal détecté fausse tout ce qui suit.
+* **`row_id` en SQL.** `row_number() OVER ()` reproduit l'ordre du fichier. Le script de comparaison le confirme, puisque tous les couples concordent.
+
 ## Historique des commits
 
 1. Initialise le dépôt avec l'environnement Python
@@ -97,3 +114,7 @@ Résultat obtenu :
 6. Ajoute les six règles de qualité en pandas
 7. Ajoute le journal des anomalies détectées
 8. Documente l'étape 3 dans le guide
+9. Ajoute duckdb aux dépendances
+10. Réécrit les six règles en SQL avec DuckDB
+11. Ajoute la comparaison ligne à ligne entre Python et SQL
+12. Documente l'étape 4 dans le guide
