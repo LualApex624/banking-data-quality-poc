@@ -139,6 +139,68 @@ Ce que contiennent les fichiers :
 * **Ce qui est assumé.** Les expressions n'ont pas été testées dans l'outil. Il faut le dire tel quel et ne pas présenter ce travail comme une exécution.
 * **Si tu veux quand même manipuler l'outil.** Une base MySQL gratuite hébergée chez un tiers pourrait servir de source au Hosted Agent. Cela demande de créer un compte externe et rien ne garantit que l'essai le permette, donc c'est une option, pas une étape.
 
+## Étape 7. Dashboard Power BI en ligne
+
+Fichiers : `prepare_dashboard.py`, `dashboard_donnees.xlsx`, `dashboard/mesures.dax`
+
+Ce que fait chaque fichier :
+* `prepare_dashboard.py` fabrique `dashboard_donnees.xlsx` à partir de `trades.csv` et `anomalies.csv`
+* `dashboard_donnees.xlsx` contient deux tables Excel : `operations` (2 000 lignes, avec `row_id` et `trade_month` en plus) et `anomalies` (436 lignes). Le `trade_id` et le `source_system` ont été retirés de `anomalies`, car ils vivent déjà dans `operations`
+* `dashboard/mesures.dax` contient les huit mesures à créer dans Power BI
+
+### Pas à pas dans Power BI en ligne
+
+1. Ouvre app.powerbi.com, dans **My workspace**.
+2. Crée un nouveau modèle sémantique à partir d'un fichier Excel ou CSV, avec l'option d'import et pas un simple dépôt de fichier. Choisis `dashboard_donnees.xlsx` et coche les deux tables.
+3. Ouvre le modèle de données (**Open data model**).
+4. Relie `operations[row_id]` à `anomalies[row_id]`, en glissant une colonne sur l'autre. Vérifie que la cardinalité est **un à plusieurs** (1 côté `operations`) et que le filtre va dans un seul sens, de `operations` vers `anomalies`.
+5. Crée les huit mesures avec **New measure**, en collant chaque ligne de `dashboard/mesures.dax`. Mets les deux taux au format pourcentage avec une décimale.
+6. Crée le rapport à partir du modèle.
+
+### Les visuels
+
+| Indicateur | Visuel | Champ |
+|---|---|---|
+| Total des opérations | Carte | Total opérations |
+| Conformes | Carte | Opérations conformes |
+| Non conformes | Carte | Opérations non conformes |
+| Taux de conformité | Carte | Taux de conformité |
+| Erreurs par règle | Histogramme | Axe `anomalies[rule_id]`, valeur Anomalies |
+| Anomalies par système source | Histogramme | Axe `operations[source_system]`, valeur Anomalies |
+| Anomalies ouvertes et corrigées | Anneau ou histogramme | Axe `anomalies[status]`, valeur Anomalies |
+| Taux de résolution | Carte | Taux de résolution |
+
+Trois filtres (segments) : `operations[source_system]`, `operations[instrument_type]` et `operations[trade_month]`. Ils portent tous sur `operations` pour que tous les visuels réagissent de la même façon.
+
+### Valeurs de contrôle sans aucun filtre
+
+| Indicateur | Valeur attendue |
+|---|---|
+| Total opérations | 2 000 |
+| Opérations conformes | 1 564 |
+| Opérations non conformes | 436 |
+| Taux de conformité | 78,2 % |
+| Anomalies par règle | R1 140, R2 48, R3 78, R4 41, R5 66, R6 63 |
+| Anomalies par système | SYS_A 157, SYS_B 130, SYS_C 149 |
+| Anomalies ouvertes | 175 |
+| Anomalies corrigées | 261 |
+| Taux de résolution | 59,9 % |
+
+Si un chiffre diffère, la cause la plus probable est la relation entre les deux tables.
+
+À retenir :
+* **Une mesure n'est pas une colonne.** Une colonne est calculée une fois par ligne au chargement. Une mesure est recalculée à chaque fois qu'un filtre change, ce qui est indispensable pour un taux : la moyenne de deux taux n'est pas le taux global.
+* **Le contexte de filtre.** Quand tu choisis `SYS_A` dans un segment, Power BI filtre `operations`, et la relation propage le filtre à `anomalies`. Chaque mesure se calcule alors sur les lignes restantes seulement.
+* **`DISTINCTCOUNT` pour les non conformes.** Un enregistrement peut violer plusieurs règles et donc apparaître sur plusieurs lignes d'`anomalies`. `COUNTROWS` compterait les anomalies, `DISTINCTCOUNT` compte les enregistrements. Ici les deux donnent 436 parce que chaque ligne n'a qu'une anomalie, mais seule la seconde reste juste si les données changent.
+* **`CALCULATE`** modifie le contexte de filtre le temps d'une mesure. Il sert ici à ne compter que les anomalies `OPEN` ou `FIXED`.
+* **`DIVIDE` plutôt que `/`.** `DIVIDE` renvoie un résultat vide quand le dénominateur est nul, au lieu d'une erreur, par exemple quand un filtre ne laisse aucune ligne.
+* **Pourquoi deux tables.** Les attributs d'une opération (système source, instrument, mois) ne sont stockés qu'à un endroit, `operations`. Les anomalies s'y rattachent par `row_id`. C'est le principe d'un modèle en étoile simplifié, et cela évite deux colonnes `source_system` qui pourraient se contredire.
+* **Limites à assumer.** Un rapport créé en ligne ne s'exporte pas en `.pbix`. Le livrable sera donc des captures et un export PDF, rangés dans `dashboard/`. Les statuts de résolution sont simulés.
+
+### Si la modélisation en ligne est bloquée
+
+Si l'option d'édition du modèle n'apparaît pas ou si la relation ou les mesures ne peuvent pas être créées, c'est le plan B du cahier des charges : un dashboard en Python avec Plotly, qui reprend les mêmes huit indicateurs et les mêmes filtres.
+
 ## Historique des commits
 
 1. Initialise le dépôt avec l'environnement Python
@@ -160,3 +222,7 @@ Ce que contiennent les fichiers :
 17. Documente le workflow Informatica prévu
 18. Explique l'absence de résultats Informatica dans la réconciliation
 19. Documente l'étape 6 dans le guide
+20. Ajoute la préparation des données du dashboard
+21. Ajoute le classeur de données du dashboard
+22. Ajoute les mesures DAX du dashboard
+23. Documente l'étape 7 dans le guide
