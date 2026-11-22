@@ -15,16 +15,16 @@ Principe directeur : Python et SQL servent de référence. Les chiffres d'Inform
 | Python (pandas) | Utilisé | Génération des données, règles, journal d'anomalies |
 | SQL (DuckDB) | Utilisé | Seconde vérification des règles |
 | Excel | Utilisé | Dictionnaire de données, réconciliation |
-| Informatica | À confirmer | Essai de 30 jours à lancer quand le CSV existe, plan B documenté sinon |
-| Power BI | Plan B probable | Power BI Desktop ne tourne que sous Windows, ce poste est un Mac |
-| iGrafx | Optionnel | Remplacé par bpmn.io si l'essai n'est pas accordé |
+| Informatica | Accès obtenu | Utilisé à l'étape 6, avec Python et SQL comme référence |
+| Power BI | Version en ligne | Power BI Desktop ne tourne que sous Windows, ce poste est un Mac. Le rapport est construit dans le navigateur |
+| bpmn.io | Utilisé | Remplace iGrafx, choix assumé : même norme BPMN 2.0 |
 | Zeenea | Non accessible | Remplacé par un dictionnaire Excel construit comme un catalogue |
 
-## Étape 1. Demande d'essai iGrafx
+## Étape 1. Accès aux outils
 
-Action manuelle, 15 minutes. Elle ne produit aucun fichier : on demande l'essai maintenant parce que la réponse peut prendre du temps.
+Plus de demande d'essai iGrafx : le BPMN sera dessiné dans bpmn.io. L'accès à Informatica est déjà obtenu et Power BI sera utilisé en ligne.
 
-Pas d'inscription à Informatica pour l'instant. L'essai de 30 jours court à partir de l'inscription, donc on attend d'avoir un CSV prêt à importer.
+Conséquence pour Power BI : un rapport créé dans le navigateur ne s'exporte pas en `dashboard.pbix`. Le livrable L6 sera donc remplacé par des captures et un export PDF du rapport en ligne, et le README le dira.
 
 ## Étape 2. Données synthétiques
 
