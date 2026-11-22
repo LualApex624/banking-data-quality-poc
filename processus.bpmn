@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_qualite" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:collaboration id="Collaboration_qualite">
+    <bpmn:participant id="Participant_qualite" name="Traitement d'une anomalie de qualité des données" processRef="Process_anomalie" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_anomalie" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_roles">
+      <bpmn:lane id="Lane_operations" name="Opérations">
+        <bpmn:flowNodeRef>Start_lot</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_conforme</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_corriger</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_dataquality" name="Data Quality">
+        <bpmn:flowNodeRef>Task_controles</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_detection</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_qualifier</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_attribuer</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_relancer</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_correction</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_responsable" name="Responsable de la donnée">
+        <bpmn:flowNodeRef>Task_analyser</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_valider</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_cloture</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start_lot" name="Lot de transactions reçu">
+      <bpmn:outgoing>Flow_lot_controles</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="Task_controles" name="Exécuter les contrôles R1 à R6">
+      <bpmn:documentation>Les six règles de rules.py, dont les résultats sont vérifiés par rules.sql.</bpmn:documentation>
+      <bpmn:incoming>Flow_lot_controles</bpmn:incoming>
+      <bpmn:outgoing>Flow_controles_detection</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Gateway_detection" name="Anomalie détectée ?">
+      <bpmn:incoming>Flow_controles_detection</bpmn:incoming>
+      <bpmn:outgoing>Flow_detection_oui</bpmn:outgoing>
+      <bpmn:outgoing>Flow_detection_non</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="End_conforme" name="Lot conforme">
+      <bpmn:incoming>Flow_detection_non</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="Task_qualifier" name="Qualifier l'anomalie (règle, criticité)">
+      <bpmn:documentation>La criticité vient de la feuille Règles du dictionnaire de données.</bpmn:documentation>
+      <bpmn:incoming>Flow_detection_oui</bpmn:incoming>
+      <bpmn:outgoing>Flow_qualifier_attribuer</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_attribuer" name="Attribuer au responsable de la donnée">
+      <bpmn:incoming>Flow_qualifier_attribuer</bpmn:incoming>
+      <bpmn:outgoing>Flow_attribuer_analyser</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_analyser" name="Analyser la cause">
+      <bpmn:incoming>Flow_attribuer_analyser</bpmn:incoming>
+      <bpmn:incoming>Flow_correction_non</bpmn:incoming>
+      <bpmn:outgoing>Flow_analyser_corriger</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_corriger" name="Corriger la donnée à la source">
+      <bpmn:incoming>Flow_analyser_corriger</bpmn:incoming>
+      <bpmn:outgoing>Flow_corriger_relancer</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_relancer" name="Relancer le contrôle">
+      <bpmn:documentation>Même règle, mêmes lignes, pour vérifier que la correction tient.</bpmn:documentation>
+      <bpmn:incoming>Flow_corriger_relancer</bpmn:incoming>
+      <bpmn:outgoing>Flow_relancer_correction</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Gateway_correction" name="Anomalie corrigée ?">
+      <bpmn:incoming>Flow_relancer_correction</bpmn:incoming>
+      <bpmn:outgoing>Flow_correction_oui</bpmn:outgoing>
+      <bpmn:outgoing>Flow_correction_non</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_valider" name="Valider la clôture">
+      <bpmn:incoming>Flow_correction_oui</bpmn:incoming>
+      <bpmn:outgoing>Flow_valider_cloture</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="End_cloture" name="Anomalie clôturée">
+      <bpmn:incoming>Flow_valider_cloture</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_lot_controles" sourceRef="Start_lot" targetRef="Task_controles" />
+    <bpmn:sequenceFlow id="Flow_controles_detection" sourceRef="Task_controles" targetRef="Gateway_detection" />
+    <bpmn:sequenceFlow id="Flow_detection_oui" name="Oui" sourceRef="Gateway_detection" targetRef="Task_qualifier" />
+    <bpmn:sequenceFlow id="Flow_detection_non" name="Non" sourceRef="Gateway_detection" targetRef="End_conforme" />
+    <bpmn:sequenceFlow id="Flow_qualifier_attribuer" sourceRef="Task_qualifier" targetRef="Task_attribuer" />
+    <bpmn:sequenceFlow id="Flow_attribuer_analyser" sourceRef="Task_attribuer" targetRef="Task_analyser" />
+    <bpmn:sequenceFlow id="Flow_analyser_corriger" sourceRef="Task_analyser" targetRef="Task_corriger" />
+    <bpmn:sequenceFlow id="Flow_corriger_relancer" sourceRef="Task_corriger" targetRef="Task_relancer" />
+    <bpmn:sequenceFlow id="Flow_relancer_correction" sourceRef="Task_relancer" targetRef="Gateway_correction" />
+    <bpmn:sequenceFlow id="Flow_correction_oui" name="Oui" sourceRef="Gateway_correction" targetRef="Task_valider" />
+    <bpmn:sequenceFlow id="Flow_correction_non" name="Non, retour à l'analyse" sourceRef="Gateway_correction" targetRef="Task_analyser" />
+    <bpmn:sequenceFlow id="Flow_valider_cloture" sourceRef="Task_valider" targetRef="End_cloture" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_qualite">
+    <bpmndi:BPMNPlane id="Plane_qualite" bpmnElement="Collaboration_qualite">
+      <bpmndi:BPMNShape id="Shape_Participant_qualite" bpmnElement="Participant_qualite" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="1630" height="600" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_operations" bpmnElement="Lane_operations" isHorizontal="true">
+        <dc:Bounds x="190" y="80" width="1600" height="200" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_dataquality" bpmnElement="Lane_dataquality" isHorizontal="true">
+        <dc:Bounds x="190" y="280" width="1600" height="200" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_responsable" bpmnElement="Lane_responsable" isHorizontal="true">
+        <dc:Bounds x="190" y="480" width="1600" height="200" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Start_lot" bpmnElement="Start_lot">
+        <dc:Bounds x="232" y="162" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="200" y="122" width="100" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_controles" bpmnElement="Task_controles">
+        <dc:Bounds x="320" y="340" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Gateway_detection" bpmnElement="Gateway_detection" isMarkerVisible="true">
+        <dc:Bounds x="495" y="355" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="470" y="412" width="100" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_conforme" bpmnElement="End_conforme">
+        <dc:Bounds x="502" y="162" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="470" y="122" width="100" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_qualifier" bpmnElement="Task_qualifier">
+        <dc:Bounds x="600" y="340" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_attribuer" bpmnElement="Task_attribuer">
+        <dc:Bounds x="760" y="340" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_analyser" bpmnElement="Task_analyser">
+        <dc:Bounds x="920" y="540" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_corriger" bpmnElement="Task_corriger">
+        <dc:Bounds x="1080" y="140" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_relancer" bpmnElement="Task_relancer">
+        <dc:Bounds x="1240" y="340" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Gateway_correction" bpmnElement="Gateway_correction" isMarkerVisible="true">
+        <dc:Bounds x="1425" y="355" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1400" y="318" width="100" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Task_valider" bpmnElement="Task_valider">
+        <dc:Bounds x="1540" y="540" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End_cloture" bpmnElement="End_cloture">
+        <dc:Bounds x="1712" y="562" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1680" y="602" width="100" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_Flow_lot_controles" bpmnElement="Flow_lot_controles">
+        <di:waypoint x="250" y="198" />
+        <di:waypoint x="250" y="380" />
+        <di:waypoint x="320" y="380" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_controles_detection" bpmnElement="Flow_controles_detection">
+        <di:waypoint x="440" y="380" />
+        <di:waypoint x="495" y="380" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_detection_oui" bpmnElement="Flow_detection_oui">
+        <di:waypoint x="545" y="380" />
+        <di:waypoint x="600" y="380" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="560" y="358" width="22" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_detection_non" bpmnElement="Flow_detection_non">
+        <di:waypoint x="520" y="355" />
+        <di:waypoint x="520" y="198" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="526" y="270" width="22" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_qualifier_attribuer" bpmnElement="Flow_qualifier_attribuer">
+        <di:waypoint x="720" y="380" />
+        <di:waypoint x="760" y="380" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_attribuer_analyser" bpmnElement="Flow_attribuer_analyser">
+        <di:waypoint x="820" y="420" />
+        <di:waypoint x="820" y="580" />
+        <di:waypoint x="920" y="580" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_analyser_corriger" bpmnElement="Flow_analyser_corriger">
+        <di:waypoint x="1040" y="580" />
+        <di:waypoint x="1140" y="580" />
+        <di:waypoint x="1140" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_corriger_relancer" bpmnElement="Flow_corriger_relancer">
+        <di:waypoint x="1200" y="180" />
+        <di:waypoint x="1300" y="180" />
+        <di:waypoint x="1300" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_relancer_correction" bpmnElement="Flow_relancer_correction">
+        <di:waypoint x="1360" y="380" />
+        <di:waypoint x="1425" y="380" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_correction_oui" bpmnElement="Flow_correction_oui">
+        <di:waypoint x="1475" y="380" />
+        <di:waypoint x="1600" y="380" />
+        <di:waypoint x="1600" y="540" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1500" y="358" width="22" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_correction_non" bpmnElement="Flow_correction_non">
+        <di:waypoint x="1450" y="405" />
+        <di:waypoint x="1450" y="650" />
+        <di:waypoint x="980" y="650" />
+        <di:waypoint x="980" y="620" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1130" y="622" width="180" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_valider_cloture" bpmnElement="Flow_valider_cloture">
+        <di:waypoint x="1660" y="580" />
+        <di:waypoint x="1712" y="580" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
