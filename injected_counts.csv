@@ -1,0 +1,8 @@
+anomaly_type,rule,injected
+trade_id manquant,R1,69
+trade_id en doublon,R1,71
+quantity négative ou nulle,R2,48
+price négatif ou nul,R3,78
+currency hors liste,R4,41
+settlement_date avant trade_date,R5,66
+status non conforme,R6,63
