@@ -1,0 +1,15 @@
+Total opérations = COUNTROWS(operations)
+
+Opérations non conformes = DISTINCTCOUNT(anomalies[row_id])
+
+Opérations conformes = [Total opérations] - [Opérations non conformes]
+
+Taux de conformité = DIVIDE([Opérations conformes], [Total opérations])
+
+Anomalies = COUNTROWS(anomalies)
+
+Anomalies ouvertes = CALCULATE([Anomalies], anomalies[status] = "OPEN")
+
+Anomalies corrigées = CALCULATE([Anomalies], anomalies[status] = "FIXED")
+
+Taux de résolution = DIVIDE([Anomalies corrigées], [Anomalies])
