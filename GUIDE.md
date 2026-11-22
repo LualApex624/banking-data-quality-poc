@@ -56,9 +56,44 @@ Comptes injectés avec la graine retenue :
 
 Au total 436 lignes sur 2 000 sont touchées. R1 doit donc remonter 140 lignes.
 
+## Étape 3. Règles de qualité en pandas
+
+Fichiers : `rules.py`, `anomalies.csv`
+
+Ce que fait le script :
+* il lit `trades.csv` et applique les six règles, une fonction par règle
+* il écrit `anomalies.csv`, une ligne par enregistrement et par règle violée
+* il compare ses comptes à `injected_counts.csv` et s'arrête en erreur au moindre écart
+
+Résultat obtenu :
+
+| Règle | Contrôle | Criticité | Détectées | Injectées |
+|---|---|---|---|---|
+| R1 | trade_id renseigné et unique | Haute | 140 | 140 |
+| R2 | quantity strictement positive | Haute | 48 | 48 |
+| R3 | price strictement positif | Haute | 78 | 78 |
+| R4 | currency dans la liste autorisée | Moyenne | 41 | 41 |
+| R5 | settlement_date non antérieure à trade_date | Haute | 66 | 66 |
+| R6 | status dans les valeurs autorisées | Moyenne | 63 | 63 |
+
+436 enregistrements sur 2 000 sont non conformes, soit 1 564 conformes et un taux de conformité de 78,2 %.
+
+À retenir :
+* **Une règle, un libellé.** Les libellés sont définis une seule fois dans `RULES`. Ce sont eux qui devront apparaître à l'identique dans le SQL, Informatica, le dictionnaire et le dashboard.
+* **Un enregistrement peut violer plusieurs règles.** C'est pour cela que `anomalies.csv` a une ligne par couple enregistrement et règle, et pas une ligne par enregistrement. Ici chaque ligne ne porte qu'une anomalie, donc 436 lignes pour 436 enregistrements.
+* **Le piège des valeurs vides.** Un champ vide est lu comme `NaN`. `NaN` n'est ni dans une liste ni supérieur à zéro, donc `~isin(...)` le signale bien pour `currency` et `status`. À l'inverse, `duplicated()` considère deux `NaN` comme des doublons : sans `notna()` devant, les 69 identifiants vides seraient comptés deux fois, une fois comme manquants et une fois comme doublons.
+* **Hypothèse sur les valeurs nulles.** Une `quantity` ou un `price` vide serait signalé par R2 et R3, car une valeur absente n'est pas strictement positive. Le jeu de données n'en contient pas.
+* **Ce qui est simulé.** Le statut (`OPEN` ou `FIXED`), le responsable, la date de détection et la date de résolution sont tirés au hasard avec une graine fixe. Le responsable est attribué par règle et ses intitulés sont fictifs. Il n'y a que deux statuts, et les anomalies ouvertes sont celles qui ne sont pas `FIXED`.
+* **Limite de R5.** Une date absente ou illisible ne serait pas signalée, car on ne peut pas la comparer. Les dates invalides au format texte sont hors périmètre dans le cahier des charges.
+* **`row_id`** est la position de la ligne dans `trades.csv`, en partant de 1. C'est la seule clé fiable quand le `trade_id` est vide ou en doublon, et c'est elle qui permettra de rapprocher les résultats du SQL et d'Informatica.
+
 ## Historique des commits
 
 1. Initialise le dépôt avec l'environnement Python
 2. Ajoute le générateur de données synthétiques
 3. Ajoute le jeu de 2 000 opérations et les comptes injectés
 4. Ajoute le guide de réalisation
+5. Précise les outils retenus : bpmn.io, Informatica et Power BI en ligne
+6. Ajoute les six règles de qualité en pandas
+7. Ajoute le journal des anomalies détectées
+8. Documente l'étape 3 dans le guide
